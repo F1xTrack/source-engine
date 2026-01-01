@@ -1,0 +1,195 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.valvesoftware.source"
+4    android:installLocation="auto"
+5    android:versionCode="1"
+6    android:versionName="1.12" >
+7
+8    <uses-sdk
+8-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:13:5-74
+9        android:minSdkVersion="17"
+9-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:13:15-41
+10        android:targetSdkVersion="33" />
+10-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:13:42-71
+11
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:3:5-66
+12-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:3:22-64
+13    <uses-permission android:name="android.permission.WAKE_LOCK" />
+13-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:4:5-67
+13-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:4:22-65
+14    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+14-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:5:5-78
+14-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:5:22-76
+15    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+15-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:6:5-75
+15-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:6:22-73
+16    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+16-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:7:5-80
+16-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:7:22-78
+17    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+17-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:8:5-70
+17-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:8:22-68
+18
+19    <uses-feature
+19-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:9:5-93
+20        android:name="android.hardware.screen.landscape"
+20-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:9:19-67
+21        android:required="true" />
+21-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:9:68-91
+22    <uses-feature
+22-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:10:5-89
+23        android:name="android.hardware.touchscreen"
+23-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:10:19-62
+24        android:required="false" />
+24-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:10:63-87
+25    <uses-feature
+25-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:11:5-87
+26        android:name="android.software.leanback"
+26-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:11:19-59
+27        android:required="false" />
+27-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:11:60-84
+28    <uses-feature android:glEsVersion="0x00020000" />
+28-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:12:5-53
+28-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:12:19-51
+29
+30    <permission
+30-->[androidx.core:core:1.9.0] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\8e3faa667bc735e8367c2d6be4a130d8\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
+31        android:name="com.valvesoftware.source.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+31-->[androidx.core:core:1.9.0] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\8e3faa667bc735e8367c2d6be4a130d8\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
+32        android:protectionLevel="signature" />
+32-->[androidx.core:core:1.9.0] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\8e3faa667bc735e8367c2d6be4a130d8\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+33
+34    <uses-permission android:name="com.valvesoftware.source.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+34-->[androidx.core:core:1.9.0] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\8e3faa667bc735e8367c2d6be4a130d8\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
+34-->[androidx.core:core:1.9.0] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\8e3faa667bc735e8367c2d6be4a130d8\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
+35
+36    <application
+36-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:14:5-36:19
+37        android:allowAudioPlaybackCapture="true"
+37-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:14:121-161
+38        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+38-->[androidx.core:core:1.9.0] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\8e3faa667bc735e8367c2d6be4a130d8\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
+39        android:debuggable="true"
+39-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:14:55-80
+40        android:extractNativeLibs="true"
+41        android:icon="@drawable/ic_launcher"
+41-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:14:18-54
+42        android:label="@string/srceng_app_name"
+42-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:14:81-120
+43        android:requestLegacyExternalStorage="true" >
+43-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:14:162-205
+44        <activity
+44-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:15:9-20:20
+45            android:name="me.nillerusr.LauncherActivity"
+45-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:15:59-103
+46            android:exported="true"
+46-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:15:159-182
+47            android:label="@string/srceng_app_name"
+47-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:15:19-58
+48            android:windowSoftInputMode="adjustResize|stateHidden" >
+48-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:15:104-158
+49            <intent-filter>
+49-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:16:13-19:29
+50                <action android:name="android.intent.action.MAIN" />
+50-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:17:17-68
+50-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:17:25-66
+51
+52                <category android:name="android.intent.category.LAUNCHER" />
+52-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:18:17-76
+52-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:18:27-74
+53            </intent-filter>
+54        </activity>
+55        <activity
+55-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:21:9-26:20
+56            android:name="me.nillerusr.DirchActivity"
+56-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:21:45-86
+57            android:exported="true"
+57-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:21:142-165
+58            android:label="Directory"
+58-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:21:19-44
+59            android:windowSoftInputMode="adjustResize|stateHidden" >
+59-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:21:87-141
+60            <intent-filter>
+60-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:22:13-25:29
+61                <action android:name="android.intent.action.DIRCH" />
+61-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:23:17-69
+61-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:23:25-67
+62
+63                <category android:name="android.intent.category.DEFAULT" />
+63-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:24:17-75
+63-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:24:27-73
+64            </intent-filter>
+65        </activity>
+66        <activity
+66-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:27:11-32:20
+67            android:name="org.libsdl.app.SDLActivity"
+67-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:27:205-246
+68            android:configChanges="layoutDirection|locale|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation"
+68-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:27:21-164
+69            android:exported="true"
+69-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:27:382-405
+70            android:label="@string/srceng_app_name"
+70-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:27:165-204
+71            android:launchMode="singleTask"
+71-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:27:291-322
+72            android:screenOrientation="sensorLandscape"
+72-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:27:247-290
+73            android:theme="@android:style/Theme.NoTitleBar.Fullscreen" >
+73-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:27:323-381
+74            <intent-filter>
+74-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:28:13-31:29
+75                <action android:name="org.libsdl.app.SDLACTIVITY" />
+75-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:29:17-68
+75-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:29:25-66
+76
+77                <category android:name="android.intent.category.DEFAULT" />
+77-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:24:17-75
+77-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:24:27-73
+78            </intent-filter>
+79        </activity>
+80
+81        <service
+81-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:33:9-91
+82            android:name="me.nillerusr.UpdateService"
+82-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:33:18-59
+83            android:stopWithTask="false" />
+83-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:33:60-88
+84
+85        <meta-data
+85-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:34:9-79
+86            android:name="android.max_aspect"
+86-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:34:20-53
+87            android:value="9999.0" />
+87-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:34:54-76
+88        <meta-data
+88-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:35:9-100
+89            android:name="android.allow_multiple_resumed_activities"
+89-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:35:20-76
+90            android:value="true" />
+90-->G:\Portal2Mobile\source-engine\AndroidManifest.xml:35:77-97
+91
+92        <provider
+92-->[androidx.emoji2:emoji2:1.2.0] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\56d6b1e8651c5ac463224f6dc4eb6d59\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+93            android:name="androidx.startup.InitializationProvider"
+93-->[androidx.emoji2:emoji2:1.2.0] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\56d6b1e8651c5ac463224f6dc4eb6d59\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:25:13-67
+94            android:authorities="com.valvesoftware.source.androidx-startup"
+94-->[androidx.emoji2:emoji2:1.2.0] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\56d6b1e8651c5ac463224f6dc4eb6d59\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:26:13-68
+95            android:exported="false" >
+95-->[androidx.emoji2:emoji2:1.2.0] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\56d6b1e8651c5ac463224f6dc4eb6d59\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:27:13-37
+96            <meta-data
+96-->[androidx.emoji2:emoji2:1.2.0] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\56d6b1e8651c5ac463224f6dc4eb6d59\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+97                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+97-->[androidx.emoji2:emoji2:1.2.0] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\56d6b1e8651c5ac463224f6dc4eb6d59\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
+98                android:value="androidx.startup" />
+98-->[androidx.emoji2:emoji2:1.2.0] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\56d6b1e8651c5ac463224f6dc4eb6d59\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
+99            <meta-data
+99-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\93d43da292f0baf47955c8f6a245dc11\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:31:13-33:52
+100                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+100-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\93d43da292f0baf47955c8f6a245dc11\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:32:17-78
+101                android:value="androidx.startup" />
+101-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\f1xtrack\.gradle\caches\8.10.2\transforms\93d43da292f0baf47955c8f6a245dc11\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:33:17-49
+102        </provider>
+103    </application>
+104
+105</manifest>
