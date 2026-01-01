@@ -33,7 +33,7 @@ public class ExtractAssets
 
 		try
 		{
-			Class fileUtils = Class.forName("android.os.FileUtils");
+			Class<?> fileUtils = Class.forName("android.os.FileUtils");
 			Method setPermissions = fileUtils.getMethod("setPermissions", String.class, int.class, int.class, int.class);
 			ret = (Integer) setPermissions.invoke(null, path, mode, -1, -1);
 		}

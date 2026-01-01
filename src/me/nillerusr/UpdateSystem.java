@@ -13,6 +13,7 @@ import java.io.BufferedReader;
 import android.util.Log;
 import me.nillerusr.UpdateService;
 
+@SuppressWarnings("deprecation")
 public class UpdateSystem extends AsyncTask<String, Integer, String> {
 	private static final String git_url = "https://raw.githubusercontent.com/nillerusr/srceng-deploy";
 	private static final String app = "srceng-debug.apk";

@@ -710,6 +710,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
      * It uses current Activities as target (e.g. for the title).
      * static to prevent implicit references to enclosing object.
      */
+    @SuppressWarnings("deprecation")
     protected static class SDLCommandHandler extends Handler {
         @Override
         public void handleMessage(Message msg) {
