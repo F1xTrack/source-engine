@@ -4,7 +4,7 @@
     <color name="spin_color">#3F3F3F</color>
     <string name="deploy_branch"/>
     <string name="last_commit"/>
-    <string name="srceng_app_name">Source Engine</string>
+    <string name="srceng_app_name">Portal 2 Mobile</string>
     <string name="srceng_dir_choice_btn">Set current directory</string>
     <string name="srceng_game_hl2">Half-Life 2</string>
     <string name="srceng_game_hl2ep1">Half-Life 2 Episode 1</string>

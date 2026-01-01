@@ -1,0 +1,1239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.1.1" type="conditional_incidents">
+
+    <incident
+        id="ScopedStorage"
+        severity="warning"
+        message="">
+        <location
+            file="${:*debug*sourceProvider*0*manifest*0}"
+            line="7"
+            column="36"
+            startOffset="534"
+            endLine="7"
+            endColumn="77"
+            endOffset="575"/>
+        <map>
+            <entry
+                name="maxSdkVersion"
+                int="2147483647"/>
+            <entry
+                name="read"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffff0000000"/>
+        <location
+            file="${:*debug*sourceProvider*0*manifest*0}"
+            line="14"
+            column="121"
+            startOffset="1172"
+            endLine="14"
+            endColumn="161"
+            endOffset="1212"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffff0000000"/>
+            <entry
+                name="message"
+                string="Attribute `allowAudioPlaybackCapture` is only used in API level 29 and higher (current min is %1$s)"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlSymmetry"
+        severity="warning"
+        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="13"
+            column="3"
+            startOffset="496"
+            endLine="13"
+            endColumn="22"
+            endOffset="515"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;10dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:paddingStart=&quot;10dp&quot;"
+            oldString="paddingLeft"
+            replacement="paddingStart"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="13"
+            column="3"
+            startOffset="496"
+            endLine="13"
+            endColumn="22"
+            endOffset="515"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Use &quot;`start`&quot; instead of &quot;`left`&quot; to ensure correct behavior in right-to-left locales">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="21"
+            column="28"
+            startOffset="781"
+            endLine="21"
+            endColumn="32"
+            endOffset="785"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginEnd=&quot;5dp&quot;"
+            oldString="layout_marginRight"
+            replacement="layout_marginEnd"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="19"
+            column="4"
+            startOffset="680"
+            endLine="19"
+            endColumn="30"
+            endOffset="706"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;5dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="93"
+            column="8"
+            startOffset="3163"
+            endLine="93"
+            endColumn="33"
+            endOffset="3188"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffffff00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="107"
+            column="8"
+            startOffset="3734"
+            endLine="107"
+            endColumn="48"
+            endOffset="3774"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffff00000"/>
+            <entry
+                name="message"
+                string="Attribute `backgroundTint` is only used in API level 21 and higher (current min is %1$s)"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;5dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="111"
+            column="8"
+            startOffset="3892"
+            endLine="111"
+            endColumn="33"
+            endOffset="3917"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffffff00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="125"
+            column="8"
+            startOffset="4457"
+            endLine="125"
+            endColumn="48"
+            endOffset="4497"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffff00000"/>
+            <entry
+                name="message"
+                string="Attribute `backgroundTint` is only used in API level 21 and higher (current min is %1$s)"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginLeft` with `android:layout_marginStart=&quot;5dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginStart=&quot;5dp&quot;"
+            oldString="layout_marginLeft"
+            replacement="layout_marginStart"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="129"
+            column="8"
+            startOffset="4615"
+            endLine="129"
+            endColumn="33"
+            endOffset="4640"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffffff00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="143"
+            column="8"
+            startOffset="5191"
+            endLine="143"
+            endColumn="48"
+            endOffset="5231"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffff00000"/>
+            <entry
+                name="message"
+                string="Attribute `backgroundTint` is only used in API level 21 and higher (current min is %1$s)"/>
+        </map>
+    </incident>
+
+    <incident
+        id="LabelFor"
+        severity="warning"
+        message="">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="96"
+            column="8"
+            startOffset="3333"
+            endLine="96"
+            endColumn="16"
+            endOffset="3341"/>
+        <map>
+            <entry
+                name="hint"
+                boolean="false"/>
+            <entry
+                name="label"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="LabelFor"
+        severity="warning"
+        message="">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="114"
+            column="8"
+            startOffset="4053"
+            endLine="114"
+            endColumn="16"
+            endOffset="4061"/>
+        <map>
+            <entry
+                name="hint"
+                boolean="false"/>
+            <entry
+                name="label"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="LabelFor"
+        severity="warning"
+        message="">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="132"
+            column="8"
+            startOffset="4782"
+            endLine="132"
+            endColumn="16"
+            endOffset="4790"/>
+        <map>
+            <entry
+                name="hint"
+                boolean="false"/>
+            <entry
+                name="label"
+                boolean="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Use &quot;`start`&quot; instead of &quot;`left`&quot; to ensure correct behavior in right-to-left locales">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/directory.xml"
+            line="13"
+            column="20"
+            startOffset="457"
+            endLine="13"
+            endColumn="24"
+            endOffset="461"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlSymmetry"
+        severity="warning"
+        message="When you define `paddingRight` you should probably also define `paddingLeft` for right-to-left symmetry">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/directory.xml"
+            line="18"
+            column="3"
+            startOffset="587"
+            endLine="18"
+            endColumn="23"
+            endOffset="607"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:paddingRight` with `android:paddingEnd=&quot;5dip&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:paddingEnd=&quot;5dip&quot;"
+            oldString="paddingRight"
+            replacement="paddingEnd"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/directory.xml"
+            line="18"
+            column="3"
+            startOffset="587"
+            endLine="18"
+            endColumn="23"
+            endOffset="607"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Use &quot;`start`&quot; instead of &quot;`left`&quot; to ensure correct behavior in right-to-left locales">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/spinner_item_v8.xml"
+            line="8"
+            column="19"
+            startOffset="242"
+            endLine="8"
+            endColumn="23"
+            endOffset="246"/>
+        <map>
+            <entry
+                name="applies"
+                int="2"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_alignParentLeft` with `android:layout_alignParentStart=&quot;true&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_alignParentStart=&quot;true&quot;"
+            oldString="layout_alignParentLeft"
+            replacement="layout_alignParentStart"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/update_notify.xml"
+            line="11"
+            column="5"
+            startOffset="368"
+            endLine="11"
+            endColumn="35"
+            endOffset="398"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;10dp&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_marginEnd=&quot;10dp&quot;"
+            oldString="layout_marginRight"
+            replacement="layout_marginEnd"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/update_notify.xml"
+            line="12"
+            column="5"
+            startOffset="411"
+            endLine="12"
+            endColumn="31"
+            endOffset="437"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_toRightOf` with `android:layout_toEndOf=&quot;@id/image&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_toEndOf=&quot;@id/image&quot;"
+            oldString="layout_toRightOf"
+            replacement="layout_toEndOf"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/update_notify.xml"
+            line="18"
+            column="5"
+            startOffset="620"
+            endLine="18"
+            endColumn="29"
+            endOffset="644"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="RtlHardcoded"
+        severity="warning"
+        message="Consider replacing `android:layout_toRightOf` with `android:layout_toEndOf=&quot;@id/image&quot;` to better support right-to-left layouts">
+        <fix-replace
+            description="Replace with android:layout_toEndOf=&quot;@id/image&quot;"
+            oldString="layout_toRightOf"
+            replacement="layout_toEndOf"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/update_notify.xml"
+            line="27"
+            column="5"
+            startOffset="929"
+            endLine="27"
+            endColumn="29"
+            endOffset="953"/>
+        <map>
+            <entry
+                name="applies"
+                int="10"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="ffffffffffc00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="56"
+            column="8"
+            startOffset="1684"
+            endLine="56"
+            endColumn="27"
+            endOffset="1703"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffffc00000"/>
+            <entry
+                name="message"
+                string="Call requires API level 23 (current min is %1$s): `android.content.ContextWrapper#checkSelfPermission`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="ffffffffffc00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="64"
+            column="4"
+            startOffset="2044"
+            endLine="64"
+            endColumn="22"
+            endOffset="2062"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffffc00000"/>
+            <entry
+                name="message"
+                string="Call requires API level 23 (current min is %1$s): `android.app.Activity#requestPermissions`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnspecifiedImmutableFlag"
+        severity="fatal"
+        message="Missing `PendingIntent` mutability flag">
+        <fix-alternatives>
+            <fix-replace
+                description="Add FLAG_IMMUTABLE (preferred)"
+                replacement="android.app.PendingIntent.FLAG_IMMUTABLE"
+                shortenNames="true"
+                reformat="value">
+                <range
+                    file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/UpdateService.java"
+                    startOffset="1290"
+                    endOffset="1291"/>
+            </fix-replace>
+            <fix-replace
+                description="Add FLAG_MUTABLE"
+                replacement="android.app.PendingIntent.FLAG_MUTABLE"
+                shortenNames="true"
+                reformat="value">
+                <range
+                    file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/UpdateService.java"
+                    startOffset="1290"
+                    endOffset="1291"/>
+            </fix-replace>
+        </fix-alternatives>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/UpdateService.java"
+            line="46"
+            column="77"
+            startOffset="1290"
+            endLine="46"
+            endColumn="78"
+            endOffset="1291"/>
+    </incident>
+
+    <incident
+        id="NotificationPermission"
+        severity="error"
+        message="When targeting Android 13 or higher, posting a permission requires holding the `POST_NOTIFICATIONS` permission">
+        <fix-data missing="android.permission.POST_NOTIFICATIONS"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/UpdateService.java"
+            line="55"
+            column="3"
+            startOffset="1602"
+            endLine="55"
+            endColumn="22"
+            endOffset="1621"/>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="ffffffffffc00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="218"
+            column="8"
+            startOffset="7917"
+            endLine="218"
+            endColumn="27"
+            endOffset="7936"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffffc00000"/>
+            <entry
+                name="message"
+                string="Call requires API level 23 (current min is %1$s): `android.content.ContextWrapper#checkSelfPermission`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="ffffffffffc00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="226"
+            column="4"
+            startOffset="8277"
+            endLine="226"
+            endColumn="22"
+            endOffset="8295"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffffc00000"/>
+            <entry
+                name="message"
+                string="Call requires API level 23 (current min is %1$s): `android.app.Activity#requestPermissions`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="ffffffffffc00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="402"
+            column="13"
+            startOffset="14526"
+            endLine="402"
+            endColumn="32"
+            endOffset="14545"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffffc00000"/>
+            <entry
+                name="message"
+                string="Call requires API level 23 (current min is %1$s): `android.content.ContextWrapper#checkSelfPermission`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="ffffffffffc00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="403"
+            column="13"
+            startOffset="14643"
+            endLine="403"
+            endColumn="32"
+            endOffset="14662"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffffc00000"/>
+            <entry
+                name="message"
+                string="Call requires API level 23 (current min is %1$s): `android.content.ContextWrapper#checkSelfPermission`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="GestureBackNavigation"
+        severity="warning"
+        message="If intercepting back events, this should be handled through the registration of callbacks on the window level; Please see https://developer.android.com/about/versions/13/features/predictive-back-gesture">
+        <show-url
+            url="https://developer.android.com/about/versions/13/features/predictive-back-gesture"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="1921"
+            column="20"
+            startOffset="67709"
+            endLine="1921"
+            endColumn="41"
+            endOffset="67730"/>
+    </incident>
+
+    <incident
+        id="MissingPermission"
+        severity="error"
+        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`">
+        <fix-data missing="android.permission.RECORD_AUDIO" requirement="android.permission.RECORD_AUDIO"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLAudioManager.java"
+            line="188"
+            column="32"
+            startOffset="6865"
+            endLine="189"
+            endColumn="79"
+            endOffset="7006"/>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffffff00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLAudioManager.java"
+            line="253"
+            column="38"
+            startOffset="9694"
+            endLine="253"
+            endColumn="43"
+            endOffset="9699"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffff00000"/>
+            <entry
+                name="message"
+                string="Call requires API level 21 (current min is %1$s): `android.media.AudioTrack#write`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffffff00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLAudioManager.java"
+            line="253"
+            column="74"
+            startOffset="9730"
+            endLine="253"
+            endColumn="99"
+            endOffset="9755"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffff00000"/>
+            <entry
+                name="message"
+                string="Field requires API level 21 (current min is %1$s): `android.media.AudioTrack#WRITE_BLOCKING`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="ffffffffffc00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLAudioManager.java"
+            line="330"
+            column="29"
+            startOffset="12181"
+            endLine="330"
+            endColumn="33"
+            endOffset="12185"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffffc00000"/>
+            <entry
+                name="message"
+                string="Call requires API level 23 (current min is %1$s): `android.media.AudioRecord#read`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="ffffffffffc00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLAudioManager.java"
+            line="330"
+            column="71"
+            startOffset="12223"
+            endLine="330"
+            endColumn="96"
+            endOffset="12248"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffffc00000"/>
+            <entry
+                name="message"
+                string="Field requires API level 23 (current min is %1$s): `android.media.AudioRecord#READ_BLOCKING`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="ffffffffffc00000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLAudioManager.java"
+            line="330"
+            column="99"
+            startOffset="12251"
+            endLine="330"
+            endColumn="128"
+            endOffset="12280"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffffc00000"/>
+            <entry
+                name="message"
+                string="Field requires API level 23 (current min is %1$s): `android.media.AudioRecord#READ_NON_BLOCKING`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffffffc0000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="305"
+            column="31"
+            startOffset="11470"
+            endLine="305"
+            endColumn="43"
+            endOffset="11482"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffffc0000"/>
+            <entry
+                name="message"
+                string="Call requires API level 19 (current min is %1$s): `android.view.InputDevice#getProductId`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffffffc0000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="310"
+            column="31"
+            startOffset="11594"
+            endLine="310"
+            endColumn="42"
+            endOffset="11605"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffffc0000"/>
+            <entry
+                name="message"
+                string="Call requires API level 19 (current min is %1$s): `android.view.InputDevice#getVendorId`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffffffc0000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="397"
+            column="45"
+            startOffset="14882"
+            endLine="397"
+            endColumn="52"
+            endOffset="14889"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffffc0000"/>
+            <entry
+                name="message"
+                string="Call requires API level 19 (current min is %1$s): `android.view.InputDevice#hasKeys`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="428"
+            column="28"
+            startOffset="15779"
+            endLine="428"
+            endColumn="35"
+            endOffset="15786"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+            <entry
+                name="message"
+                string="Call requires API level 26 (current min is %1$s): `android.os.Vibrator#vibrate`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="MissingPermission"
+        severity="error"
+        message="">
+        <fix-data missing="android.permission.VIBRATE" message="Missing permissions required by Vibrator.vibrate: %1$s" lastApi="2147483647"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="428"
+            column="17"
+            startOffset="15768"
+            endLine="428"
+            endColumn="85"
+            endOffset="15836"/>
+        <map>
+            <entry
+                name="requirement"
+                string="android.permission.VIBRATE"/>
+            <entry
+                name="message"
+                string="Missing permissions required by Vibrator.vibrate: %1$s"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="428"
+            column="52"
+            startOffset="15803"
+            endLine="428"
+            endColumn="65"
+            endOffset="15816"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+            <entry
+                name="message"
+                string="Call requires API level 26 (current min is %1$s): `android.os.VibrationEffect#createOneShot`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="MissingPermission"
+        severity="error"
+        message="">
+        <fix-data missing="android.permission.VIBRATE" message="Missing permissions required by Vibrator.vibrate: %1$s" lastApi="2147483647"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="433"
+            column="17"
+            startOffset="16078"
+            endLine="433"
+            endColumn="43"
+            endOffset="16104"/>
+        <map>
+            <entry
+                name="requirement"
+                string="android.permission.VIBRATE"/>
+            <entry
+                name="message"
+                string="Missing permissions required by Vibrator.vibrate: %1$s"/>
+        </map>
+    </incident>
+
+    <incident
+        id="MissingPermission"
+        severity="error"
+        message="">
+        <fix-data missing="android.permission.VIBRATE" message="Missing permissions required by Vibrator.vibrate: %1$s" lastApi="2147483647"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="456"
+            column="13"
+            startOffset="16581"
+            endLine="456"
+            endColumn="39"
+            endOffset="16607"/>
+        <map>
+            <entry
+                name="requirement"
+                string="android.permission.VIBRATE"/>
+            <entry
+                name="message"
+                string="Missing permissions required by Vibrator.vibrate: %1$s"/>
+        </map>
+    </incident>
+
+    <incident
+        id="MissingPermission"
+        severity="error"
+        message="">
+        <fix-data missing="android.permission.VIBRATE" message="Missing permissions required by Vibrator.cancel: %1$s" lastApi="2147483647"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="463"
+            column="13"
+            startOffset="16755"
+            endLine="463"
+            endColumn="32"
+            endOffset="16774"/>
+        <map>
+            <entry
+                name="requirement"
+                string="android.permission.VIBRATE"/>
+            <entry
+                name="message"
+                string="Missing permissions required by Vibrator.cancel: %1$s"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="ffffffffff800000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="636"
+            column="50"
+            startOffset="22524"
+            endLine="636"
+            endColumn="77"
+            endOffset="22551"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffff800000"/>
+            <entry
+                name="message"
+                string="Field requires API level 24 (current min is %1$s): `android.view.MotionEvent#AXIS_RELATIVE_X`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="ffffffffff800000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="637"
+            column="50"
+            startOffset="22603"
+            endLine="637"
+            endColumn="77"
+            endOffset="22630"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffff800000"/>
+            <entry
+                name="message"
+                string="Field requires API level 24 (current min is %1$s): `android.view.MotionEvent#AXIS_RELATIVE_Y`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="ffffffffff800000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="667"
+            column="39"
+            startOffset="23374"
+            endLine="667"
+            endColumn="66"
+            endOffset="23401"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffff800000"/>
+            <entry
+                name="message"
+                string="Field requires API level 24 (current min is %1$s): `android.view.MotionEvent#AXIS_RELATIVE_X`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="ffffffffff800000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="676"
+            column="39"
+            startOffset="23608"
+            endLine="676"
+            endColumn="66"
+            endOffset="23635"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffff800000"/>
+            <entry
+                name="message"
+                string="Field requires API level 24 (current min is %1$s): `android.view.MotionEvent#AXIS_RELATIVE_Y`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="762"
+            column="46"
+            startOffset="26608"
+            endLine="762"
+            endColumn="67"
+            endOffset="26629"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+            <entry
+                name="message"
+                string="Call requires API level 26 (current min is %1$s): `android.view.View#requestPointerCapture`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="764"
+            column="46"
+            startOffset="26699"
+            endLine="764"
+            endColumn="67"
+            endOffset="26720"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+            <entry
+                name="message"
+                string="Call requires API level 26 (current min is %1$s): `android.view.View#releasePointerCapture`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffff0000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLControllerManager.java"
+            line="777"
+            column="42"
+            startOffset="27043"
+            endLine="777"
+            endColumn="63"
+            endOffset="27064"/>
+        <map>
+            <api-levels id="minSdk"
+                value="ffffffffffff0000"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+            <entry
+                name="message"
+                string="Call requires API level 26 (current min is %1$s): `android.view.View#requestPointerCapture`"/>
+        </map>
+    </incident>
+
+</incidents>

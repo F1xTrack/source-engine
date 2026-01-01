@@ -1,0 +1,1012 @@
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLAudioManager.java:188: Error: Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with checkPermission) or explicitly handle a potential SecurityException [MissingPermission]
+                mAudioRecord = new AudioRecord(MediaRecorder.AudioSource.DEFAULT, sampleRate,
+                               ^
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:428: Error: Missing permissions required by Vibrator.vibrate: android.permission.VIBRATE [MissingPermission]
+                haptic.vib.vibrate(VibrationEffect.createOneShot(length, vibeValue));
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:433: Error: Missing permissions required by Vibrator.vibrate: android.permission.VIBRATE [MissingPermission]
+                haptic.vib.vibrate(length);
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:456: Error: Missing permissions required by Vibrator.vibrate: android.permission.VIBRATE [MissingPermission]
+            haptic.vib.vibrate(length);
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:463: Error: Missing permissions required by Vibrator.cancel: android.permission.VIBRATE [MissingPermission]
+            haptic.vib.cancel();
+            ~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "MissingPermission":
+   This check scans through your code and libraries and looks at the APIs
+   being used, and checks this against the set of permissions required to
+   access those APIs. If the code using those APIs is called at runtime, then
+   the program will crash.
+
+   Furthermore, for permissions that are revocable (with targetSdkVersion 23),
+   client code must also be prepared to handle the calls throwing an exception
+   if the user rejects the request for permission at runtime.
+
+G:\Portal2Mobile\source-engine\AndroidManifest.xml:2: Error: Expecting an activity to have android.intent.category.LEANBACK_LAUNCHER intent filter [MissingLeanbackLauncher]
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto" android:versionCode="1" android:versionName="1.12">
+ ~~~~~~~~
+
+   Explanation for issues of type "MissingLeanbackLauncher":
+   An application intended to run on TV devices must declare a launcher
+   activity for TV in its manifest using a
+   android.intent.category.LEANBACK_LAUNCHER intent filter.
+
+   https://developer.android.com/training/tv/start/start.html#tv-activity
+
+G:\Portal2Mobile\source-engine\AndroidManifest.xml:7: Warning: WRITE_EXTERNAL_STORAGE is deprecated (and is not granted) when targeting Android 13+. If you need to write to shared storage, use the MediaStore.createWriteRequest intent. [ScopedStorage]
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ScopedStorage":
+   Scoped storage is enforced on Android 10+ (or Android 11+ if using
+   requestLegacyExternalStorage). In particular, WRITE_EXTERNAL_STORAGE will
+   no longer provide write access to all files; it will provide the equivalent
+   of READ_EXTERNAL_STORAGE instead.
+
+   As of Android 13, if you need to query or interact with MediaStore or media
+   files on the shared storage, you should be using instead one or more new
+   storage permissions:
+   * android.permission.READ_MEDIA_IMAGES
+   * android.permission.READ_MEDIA_VIDEO
+   * android.permission.READ_MEDIA_AUDIO
+
+   and then add maxSdkVersion="33" to the older permission. See the developer
+   guide for how to do this:
+   https://developer.android.com/about/versions/13/behavior-changes-13#granula
+   r-media-permissions
+
+   The MANAGE_EXTERNAL_STORAGE permission can be used to manage all files, but
+   it is rarely necessary and most apps on Google Play are not allowed to use
+   it. Most apps should instead migrate to use scoped storage. To modify or
+   delete files, apps should request write access from the user as described
+   at https://goo.gle/android-mediastore-createwriterequest.
+
+   To learn more, read these resources: Play policy:
+   https://goo.gle/policy-storage-help Allowable use cases:
+   https://goo.gle/policy-storage-usecases
+
+   https://goo.gle/android-storage-usecases
+
+G:\Portal2Mobile\source-engine\src\me\nillerusr\DirchActivity.java:132: Error: Expected resource of type style [ResourceType]
+   super.setTheme(16974372);
+                  ~~~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\DirchActivity.java:134: Error: Expected resource of type style [ResourceType]
+   super.setTheme(16973829);
+                  ~~~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:142: Error: Expected resource of type style [ResourceType]
+   super.setTheme(0x01030224);
+                  ~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:144: Error: Expected resource of type style [ResourceType]
+   super.setTheme(0x01030005);
+                  ~~~~~~~~~~
+
+   Explanation for issues of type "ResourceType":
+   Ensures that resource id's passed to APIs are of the right type; for
+   example, calling Resources.getColor(R.string.name) is wrong.
+
+G:\Portal2Mobile\source-engine\res\layout\activity_directory_choice.xml:64: Warning: This LinearLayout should use android:layout_height="wrap_content" [ScrollViewSize]
+      android:layout_height="match_parent"
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:87: Warning: This LinearLayout should use android:layout_height="wrap_content" [ScrollViewSize]
+      android:layout_height="fill_parent"
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ScrollViewSize":
+   ScrollView children must set their layout_width or layout_height attributes
+   to wrap_content rather than fill_parent or match_parent in the scrolling
+   dimension
+
+G:\Portal2Mobile\source-engine\src\me\nillerusr\DirchActivity.java:151: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+     editor.commit();
+            ~~~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\ExtractAssets.java:78: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+   editor.commit();
+          ~~~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:261: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+  editor.commit();
+         ~~~~~~~~
+
+   Explanation for issues of type "ApplySharedPref":
+   Consider using apply() instead of commit on shared preferences. Whereas
+   commit blocks and writes its data to persistent storage immediately, apply
+   will handle it in the background.
+
+G:\Portal2Mobile\source-engine\src\me\nillerusr\DirchActivity.java:82: Warning: Implicitly using the default locale is a common source of bugs: Use toUpperCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+     return object1.getName().toUpperCase().compareTo(object2.getName().toUpperCase());
+                              ~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\DirchActivity.java:82: Warning: Implicitly using the default locale is a common source of bugs: Use toUpperCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+     return object1.getName().toUpperCase().compareTo(object2.getName().toUpperCase());
+                                                                        ~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\com\valvesoftware\ValveActivity2.java:42: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+     if( f.getName().toLowerCase().equals("gameinfo.txt") )
+                     ~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\com\valvesoftware\ValveActivity2.java:59: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+   if( file.isFile() && file.getName().toLowerCase().equals("gameinfo.txt") )
+                                       ~~~~~~~~~~~
+
+   Explanation for issues of type "DefaultLocale":
+   Calling String#toLowerCase() or #toUpperCase() without specifying an
+   explicit locale is a common source of bugs. The reason for that is that
+   those methods will use the current locale on the user's device, and even
+   though the code appears to work correctly when you are developing the app,
+   it will fail in some locales. For example, in the Turkish locale, the
+   uppercase replacement for i is not I.
+
+   If you want the methods to just perform ASCII replacement, for example to
+   convert an enum name, call String#toUpperCase(Locale.US) instead. If you
+   really want to use the current locale, call
+   String#toUpperCase(Locale.getDefault()) instead.
+
+   https://developer.android.com/reference/java/util/Locale.html#default_locale
+
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLAudioManager.java:253: Warning: Field requires API level 21 (current min is 17): android.media.AudioTrack#WRITE_BLOCKING [InlinedApi]
+            int result = mAudioTrack.write(buffer, i, buffer.length - i, AudioTrack.WRITE_BLOCKING);
+                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLAudioManager.java:330: Warning: Field requires API level 23 (current min is 17): android.media.AudioRecord#READ_BLOCKING [InlinedApi]
+        return mAudioRecord.read(buffer, 0, buffer.length, blocking ? AudioRecord.READ_BLOCKING : AudioRecord.READ_NON_BLOCKING);
+                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLAudioManager.java:330: Warning: Field requires API level 23 (current min is 17): android.media.AudioRecord#READ_NON_BLOCKING [InlinedApi]
+        return mAudioRecord.read(buffer, 0, buffer.length, blocking ? AudioRecord.READ_BLOCKING : AudioRecord.READ_NON_BLOCKING);
+                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:636: Warning: Field requires API level 24 (current min is 17): android.view.MotionEvent#AXIS_RELATIVE_X [InlinedApi]
+                    float x = event.getAxisValue(MotionEvent.AXIS_RELATIVE_X);
+                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:637: Warning: Field requires API level 24 (current min is 17): android.view.MotionEvent#AXIS_RELATIVE_Y [InlinedApi]
+                    float y = event.getAxisValue(MotionEvent.AXIS_RELATIVE_Y);
+                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:667: Warning: Field requires API level 24 (current min is 17): android.view.MotionEvent#AXIS_RELATIVE_X [InlinedApi]
+            return event.getAxisValue(MotionEvent.AXIS_RELATIVE_X);
+                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:676: Warning: Field requires API level 24 (current min is 17): android.view.MotionEvent#AXIS_RELATIVE_Y [InlinedApi]
+            return event.getAxisValue(MotionEvent.AXIS_RELATIVE_Y);
+                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "InlinedApi":
+   This check scans through all the Android API field references in the
+   application and flags certain constants, such as static final integers and
+   Strings, which were introduced in later versions. These will actually be
+   copied into the class files rather than being referenced, which means that
+   the value is available even when running on older devices. In some cases
+   that's fine, and in other cases it can result in a runtime crash or
+   incorrect behavior. It depends on the context, so consider the code
+   carefully and decide whether it's safe and can be suppressed or whether the
+   code needs to be guarded.
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:56: Error: Call requires API level 23 (current min is 17): android.content.ContextWrapper#checkSelfPermission [NewApi]
+   if( checkSelfPermission(permissions[i]) != PackageManager.PERMISSION_GRANTED )
+       ~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:64: Error: Call requires API level 23 (current min is 17): android.app.Activity#requestPermissions [NewApi]
+   requestPermissions(requestPermissionsArray, code);
+   ~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLActivity.java:218: Error: Call requires API level 23 (current min is 17): android.content.ContextWrapper#checkSelfPermission [NewApi]
+   if( checkSelfPermission(permissions[i]) != PackageManager.PERMISSION_GRANTED )
+       ~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLActivity.java:226: Error: Call requires API level 23 (current min is 17): android.app.Activity#requestPermissions [NewApi]
+   requestPermissions(requestPermissionsArray, code);
+   ~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLActivity.java:402: Error: Call requires API level 23 (current min is 17): android.content.ContextWrapper#checkSelfPermission [NewApi]
+        if( checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED && 
+            ~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLActivity.java:403: Error: Call requires API level 23 (current min is 17): android.content.ContextWrapper#checkSelfPermission [NewApi]
+            checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED )
+            ~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLAudioManager.java:253: Error: Call requires API level 21 (current min is 17): android.media.AudioTrack#write [NewApi]
+            int result = mAudioTrack.write(buffer, i, buffer.length - i, AudioTrack.WRITE_BLOCKING);
+                                     ~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLAudioManager.java:330: Error: Call requires API level 23 (current min is 17): android.media.AudioRecord#read [NewApi]
+        return mAudioRecord.read(buffer, 0, buffer.length, blocking ? AudioRecord.READ_BLOCKING : AudioRecord.READ_NON_BLOCKING);
+                            ~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:305: Error: Call requires API level 19 (current min is 17): android.view.InputDevice#getProductId [NewApi]
+        return joystickDevice.getProductId();
+                              ~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:310: Error: Call requires API level 19 (current min is 17): android.view.InputDevice#getVendorId [NewApi]
+        return joystickDevice.getVendorId();
+                              ~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:397: Error: Call requires API level 19 (current min is 17): android.view.InputDevice#hasKeys [NewApi]
+        boolean[] has_keys = joystickDevice.hasKeys(keys);
+                                            ~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:428: Error: Call requires API level 26 (current min is 17): android.os.VibrationEffect#createOneShot [NewApi]
+                haptic.vib.vibrate(VibrationEffect.createOneShot(length, vibeValue));
+                                                   ~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:428: Error: Call requires API level 26 (current min is 17): android.os.Vibrator#vibrate [NewApi]
+                haptic.vib.vibrate(VibrationEffect.createOneShot(length, vibeValue));
+                           ~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:762: Error: Call requires API level 26 (current min is 17): android.view.View#requestPointerCapture [NewApi]
+                SDLActivity.getContentView().requestPointerCapture();
+                                             ~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:764: Error: Call requires API level 26 (current min is 17): android.view.View#releasePointerCapture [NewApi]
+                SDLActivity.getContentView().releasePointerCapture();
+                                             ~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLControllerManager.java:777: Error: Call requires API level 26 (current min is 17): android.view.View#requestPointerCapture [NewApi]
+            SDLActivity.getContentView().requestPointerCapture();
+                                         ~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NewApi":
+   This check scans through all the Android API calls in the application and
+   warns about any calls that are not available on all versions targeted by
+   this application (according to its minimum SDK attribute in the manifest).
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+   If you are deliberately setting android: attributes in style definitions,
+   make sure you place this in a values-vNN folder in order to avoid running
+   into runtime conflicts on certain devices where manufacturers have added
+   custom attributes whose ids conflict with the new ones on later platforms.
+
+   Similarly, you can use tools:targetApi="11" in an XML file to indicate that
+   the element will only be inflated in an adequate context.
+
+G:\Portal2Mobile\source-engine\src\me\nillerusr\UpdateService.java:55: Error: When targeting Android 13 or higher, posting a permission requires holding the POST_NOTIFICATIONS permission [NotificationPermission]
+  nm.notify(1, notif);
+  ~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NotificationPermission":
+   When targeting Android 13 and higher, posting permissions requires holding
+   the runtime permission android.permission.POST_NOTIFICATIONS.
+
+G:\Portal2Mobile\source-engine\AndroidManifest.xml:13: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+    <uses-sdk android:minSdkVersion="17" android:targetSdkVersion="33" />
+                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\build.gradle:27: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk 33
+        ~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application runs on a version of Android that is more recent than
+   your targetSdkVersion specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdkVersion
+   is less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+G:\Portal2Mobile\source-engine\local.properties:1: Error: Windows file separators (\) and drive letter separators (':') must be escaped (\\) in property files; use G\:/AndroidStudio [PropertyEscape]
+sdk.dir=G:/AndroidStudio
+         ~
+
+   Explanation for issues of type "PropertyEscape":
+   All backslashes and colons in .property files must be escaped with a
+   backslash (). This means that when writing a Windows path, you must escape
+   the file separators, so the path MyFiles should be written as
+   key=\\My\\Files.
+
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:80: Warning: Do not hardcode "/sdcard/"; use Environment.getExternalStorageDirectory().getPath() instead [SdCardPath]
+   return "/sdcard/";
+          ~~~~~~~~~~
+
+   Explanation for issues of type "SdCardPath":
+   Your code should not reference the /sdcard path directly; instead use
+   Environment.getExternalStorageDirectory().getPath().
+
+   Similarly, do not reference the /data/data/ path directly; it can vary in
+   multi-user scenarios. Instead, use Context.getFilesDir().getPath().
+
+   https://developer.android.com/training/data-storage#filesExternal
+
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLActivity.java:354: Error: Suspicious indentation: This is indented but is not nested under the previous expression (if (Build.VERSION.SD...) [SuspiciousIndentation]
+        mSurface = new SDLSurface(getApplication());
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLActivity.java:350: Previous statement here
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLActivity.java:1937: Error: Suspicious indentation: This is indented but is not nested under the previous expression (if( keyCode == KeyEv...) [SuspiciousIndentation]
+        if (SDLControllerManager.isDeviceSDLJoystick(deviceId)) {
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLActivity.java:1921: Previous statement here
+G:\Portal2Mobile\source-engine\src\me\nillerusr\UpdateSystem.java:46: Warning: The indentation string here is different from on the previous line (" " vs \t) [SuspiciousIndentation]
+  return "";
+~~
+    G:\Portal2Mobile\source-engine\src\me\nillerusr\UpdateSystem.java:33: Previous line indentation here
+
+   Explanation for issues of type "SuspiciousIndentation":
+   This check looks for cases where the indentation suggests a grouping that
+   isn't actually there in the code. A common example of this would be
+   something like
+   if (column > width)
+       line++
+       column = 0
+   Here, the column = 0 line will be executed every single time, not just if
+   the condition is true.
+
+   Available options:
+
+   **always-run** (default is false):
+   Whether this check should be included while editing.
+
+   While you're editing, it's common to have a temporary situation where you have suspicious indentation scenarios -- e.g. you start typing an `if` statement on the line above something you want to make conditional, and you haven't indented it yet. It can be distracting and misleading to suddenly have both statements light up as errors. Therefore, lint will avoid including this check when running on the fly in the editor, unless it looks like the file has not been recently edited. With this option, you can turn it on in all cases.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="SuspiciousIndentation">
+           <option name="always-run" value="false" />
+       </issue>
+   </lint>
+   ```
+
+G:\Portal2Mobile\source-engine\AndroidManifest.xml:14: Warning: Attribute allowAudioPlaybackCapture is only used in API level 29 and higher (current min is 17) [UnusedAttribute]
+    <application android:icon="@drawable/ic_launcher" android:debuggable="true" android:label="@string/srceng_app_name" android:allowAudioPlaybackCapture="true" android:requestLegacyExternalStorage="true">
+                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:107: Warning: Attribute backgroundTint is only used in API level 21 and higher (current min is 17) [UnusedAttribute]
+       android:backgroundTint="@color/hl_color"/>
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:125: Warning: Attribute backgroundTint is only used in API level 21 and higher (current min is 17) [UnusedAttribute]
+       android:backgroundTint="@color/hl_color"/>
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:143: Warning: Attribute backgroundTint is only used in API level 21 and higher (current min is 17) [UnusedAttribute]
+       android:backgroundTint="@color/hl_color"/>
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:198: Error: Must be one or more of: Intent.FLAG_GRANT_READ_URI_PERMISSION, Intent.FLAG_GRANT_WRITE_URI_PERMISSION, Intent.FLAG_FROM_BACKGROUND, Intent.FLAG_DEBUG_LOG_RESOLUTION, Intent.FLAG_EXCLUDE_STOPPED_PACKAGES, Intent.FLAG_INCLUDE_STOPPED_PACKAGES, Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION, Intent.FLAG_GRANT_PREFIX_URI_PERMISSION, Intent.FLAG_ACTIVITY_MATCH_EXTERNAL, Intent.FLAG_ACTIVITY_NO_HISTORY, Intent.FLAG_ACTIVITY_SINGLE_TOP, Intent.FLAG_ACTIVITY_NEW_TASK, Intent.FLAG_ACTIVITY_MULTIPLE_TASK, Intent.FLAG_ACTIVITY_CLEAR_TOP, Intent.FLAG_ACTIVITY_FORWARD_RESULT, Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP, Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS, Intent.FLAG_ACTIVITY_BROUGHT_TO_FRONT, Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED, Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NEW_DOCUMENT, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NO_USER_ACTION, Intent.FLAG_ACTIVITY_REORDER_TO_FRONT, Intent.FLAG_ACTIVITY_NO_ANIMATION, Intent.FLAG_ACTIVITY_CLEAR_TASK, Intent.FLAG_ACTIVITY_TASK_ON_HOME, Intent.FLAG_ACTIVITY_RETAIN_IN_RECENTS, Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT, Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER, Intent.FLAG_ACTIVITY_REQUIRE_DEFAULT, Intent.FLAG_RECEIVER_REGISTERED_ONLY, Intent.FLAG_RECEIVER_REPLACE_PENDING, Intent.FLAG_RECEIVER_FOREGROUND, Intent.FLAG_RECEIVER_NO_ABORT, Intent.FLAG_RECEIVER_VISIBLE_TO_INSTANT_APPS [WrongConstant]
+    intent.addFlags(268435456);
+                    ~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:264: Error: Must be one or more of: Intent.FLAG_GRANT_READ_URI_PERMISSION, Intent.FLAG_GRANT_WRITE_URI_PERMISSION, Intent.FLAG_FROM_BACKGROUND, Intent.FLAG_DEBUG_LOG_RESOLUTION, Intent.FLAG_EXCLUDE_STOPPED_PACKAGES, Intent.FLAG_INCLUDE_STOPPED_PACKAGES, Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION, Intent.FLAG_GRANT_PREFIX_URI_PERMISSION, Intent.FLAG_ACTIVITY_MATCH_EXTERNAL, Intent.FLAG_ACTIVITY_NO_HISTORY, Intent.FLAG_ACTIVITY_SINGLE_TOP, Intent.FLAG_ACTIVITY_NEW_TASK, Intent.FLAG_ACTIVITY_MULTIPLE_TASK, Intent.FLAG_ACTIVITY_CLEAR_TOP, Intent.FLAG_ACTIVITY_FORWARD_RESULT, Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP, Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS, Intent.FLAG_ACTIVITY_BROUGHT_TO_FRONT, Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED, Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NEW_DOCUMENT, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NO_USER_ACTION, Intent.FLAG_ACTIVITY_REORDER_TO_FRONT, Intent.FLAG_ACTIVITY_NO_ANIMATION, Intent.FLAG_ACTIVITY_CLEAR_TASK, Intent.FLAG_ACTIVITY_TASK_ON_HOME, Intent.FLAG_ACTIVITY_RETAIN_IN_RECENTS, Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT, Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER, Intent.FLAG_ACTIVITY_REQUIRE_DEFAULT, Intent.FLAG_RECEIVER_REGISTERED_ONLY, Intent.FLAG_RECEIVER_REPLACE_PENDING, Intent.FLAG_RECEIVER_FOREGROUND, Intent.FLAG_RECEIVER_NO_ABORT, Intent.FLAG_RECEIVER_VISIBLE_TO_INSTANT_APPS [WrongConstant]
+  intent.addFlags(268435456);
+                  ~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLActivity.java:306: Error: Must be one or more of: Intent.FLAG_GRANT_READ_URI_PERMISSION, Intent.FLAG_GRANT_WRITE_URI_PERMISSION, Intent.FLAG_FROM_BACKGROUND, Intent.FLAG_DEBUG_LOG_RESOLUTION, Intent.FLAG_EXCLUDE_STOPPED_PACKAGES, Intent.FLAG_INCLUDE_STOPPED_PACKAGES, Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION, Intent.FLAG_GRANT_PREFIX_URI_PERMISSION, Intent.FLAG_ACTIVITY_MATCH_EXTERNAL, Intent.FLAG_ACTIVITY_NO_HISTORY, Intent.FLAG_ACTIVITY_SINGLE_TOP, Intent.FLAG_ACTIVITY_NEW_TASK, Intent.FLAG_ACTIVITY_MULTIPLE_TASK, Intent.FLAG_ACTIVITY_CLEAR_TOP, Intent.FLAG_ACTIVITY_FORWARD_RESULT, Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP, Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS, Intent.FLAG_ACTIVITY_BROUGHT_TO_FRONT, Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED, Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NEW_DOCUMENT, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NO_USER_ACTION, Intent.FLAG_ACTIVITY_REORDER_TO_FRONT, Intent.FLAG_ACTIVITY_NO_ANIMATION, Intent.FLAG_ACTIVITY_CLEAR_TASK, Intent.FLAG_ACTIVITY_TASK_ON_HOME, Intent.FLAG_ACTIVITY_RETAIN_IN_RECENTS, Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT, Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER, Intent.FLAG_ACTIVITY_REQUIRE_DEFAULT, Intent.FLAG_RECEIVER_REGISTERED_ONLY, Intent.FLAG_RECEIVER_REPLACE_PENDING, Intent.FLAG_RECEIVER_FOREGROUND, Intent.FLAG_RECEIVER_NO_ABORT, Intent.FLAG_RECEIVER_VISIBLE_TO_INSTANT_APPS [WrongConstant]
+     intent.addFlags(268435456);
+                     ~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLActivity.java:351: Error: Must be one of: LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT, LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES, LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER, LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS [WrongConstant]
+        getWindow().getAttributes().layoutInDisplayCutoutMode = 1;
+                                                                ~
+
+   Explanation for issues of type "WrongConstant":
+   Ensures that when parameter in a method only allows a specific set of
+   constants, calls obey those rules.
+
+G:\Portal2Mobile\source-engine\AndroidManifest.xml:6: Warning: Requiring Wifi permissions limits app availability on TVs that support only Ethernet [LeanbackUsesWifi]
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "LeanbackUsesWifi":
+   WiFi is not required for Android TV and many devices connect to the
+   internet via alternative methods e.g. Ethernet.
+
+   If your app is not focused specifically on WiFi functionality and only
+   wishes to connect to the internet, please modify your Manifest to contain:
+   <uses-feature android:name="android.hardware.wifi" android:required="false"
+   />
+
+   Un-metered or non-roaming connections can be detected in software using
+   NetworkCapabilities#NET_CAPABILITY_NOT_METERED and
+   NetworkCapabilities#NET_CAPABILITY_NOT_ROAMING.
+
+G:\Portal2Mobile\source-engine\AndroidManifest.xml:15: Warning: Redundant label can be removed [RedundantLabel]
+        <activity android:label="@string/srceng_app_name" android:name="me.nillerusr.LauncherActivity" android:windowSoftInputMode="adjustResize|stateHidden" android:exported="true">
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\AndroidManifest.xml:27: Warning: Redundant label can be removed [RedundantLabel]
+          <activity android:configChanges="layoutDirection|locale|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation" android:label="@string/srceng_app_name" android:name="org.libsdl.app.SDLActivity" android:screenOrientation="sensorLandscape" android:launchMode="singleTask" android:theme="@android:style/Theme.NoTitleBar.Fullscreen" android:exported="true">
+                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RedundantLabel":
+   When an activity does not have a label attribute, it will use the one from
+   the application tag. Since the application has already specified the same
+   label, the label on this activity can be omitted.
+
+G:\Portal2Mobile\source-engine\build.gradle:7: Warning: A newer version of com.android.tools.build:gradle than 8.1.1 is available: 8.13.2. (There is also a newer version of 8.1.𝑥 available, if upgrading to 8.13.2 is difficult: 8.1.4) [AndroidGradlePluginVersion]
+        classpath 'com.android.tools.build:gradle:8.1.1'
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AndroidGradlePluginVersion":
+   This detector looks for usage of the Android Gradle Plugin where the
+   version you are using is not the current stable release. Using older
+   versions is fine, and there are cases where you deliberately want to stick
+   with an older version. However, you may simply not be aware that a more
+   recent version is available, and that is what this lint check helps find.
+
+G:\Portal2Mobile\source-engine\build.gradle:55: Warning: A newer version of androidx.appcompat:appcompat than 1.6.1 is available: 1.7.1 [GradleDependency]
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\build.gradle:56: Warning: A newer version of com.google.android.material:material than 1.9.0 is available: 1.13.0 [GradleDependency]
+    implementation 'com.google.android.material:material:1.9.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+G:\Portal2Mobile\source-engine\AndroidManifest.xml:13: Warning: This minSdkVersion value (17) is not used; it is always overridden by the value specified in the Gradle build script (17) [GradleOverrides]
+    <uses-sdk android:minSdkVersion="17" android:targetSdkVersion="33" />
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\AndroidManifest.xml:13: Warning: This targetSdkVersion value (33) is not used; it is always overridden by the value specified in the Gradle build script (33) [GradleOverrides]
+    <uses-sdk android:minSdkVersion="17" android:targetSdkVersion="33" />
+                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleOverrides":
+   The value of (for example) minSdkVersion is only used if it is not
+   specified in the build.gradle build scripts. When specified in the Gradle
+   build scripts, the manifest value is ignored and can be misleading, so
+   should be removed to avoid ambiguity.
+
+G:\Portal2Mobile\source-engine\AndroidManifest.xml:8: Warning: Permission exists without corresponding hardware <uses-feature android:name="android.hardware.microphone" required="false"> tag [PermissionImpliesUnsupportedHardware]
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+     ~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "PermissionImpliesUnsupportedHardware":
+   The <uses-permission> element should not require a permission that implies
+   an unsupported TV hardware feature. Google Play assumes that certain
+   hardware related permissions indicate that the underlying hardware features
+   are required by default. To fix the issue, consider declaring the
+   corresponding uses-feature element with required="false" attribute.
+
+   https://developer.android.com/guide/topics/manifest/uses-feature-element.html#permissions
+
+G:\Portal2Mobile\source-engine\res\values\build_info.xml:3: Error: "last_commit" is not translated in "ru" (Russian) or "zh" (Chinese) [MissingTranslation]
+<string name="last_commit"></string>
+        ~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\build_info.xml:4: Error: "deploy_branch" is not translated in "ru" (Russian) or "zh" (Chinese) [MissingTranslation]
+<string name="deploy_branch"></string>
+        ~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:3: Error: "srceng_app_name" is not translated in "ru" (Russian) [MissingTranslation]
+    <string name="srceng_app_name">Source Engine</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:8: Error: "srceng_launcher_set" is not translated in "zh" (Chinese) [MissingTranslation]
+    <string name="srceng_launcher_set">SET</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:15: Error: "srceng_launcher_error_find_gameinfo" is not translated in "zh" (Chinese) [MissingTranslation]
+    <string name="srceng_launcher_error_find_gameinfo">Couldn\'t find game resources. Did you set the path correctly?</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "MissingTranslation":
+   If an application has more than one locale, then all the strings declared
+   in one language should also be translated in all other languages.
+
+   If the string should not be translated, you can add the attribute
+   translatable="false" on the <string> element, or you can define all your
+   non-translatable strings in a resource file called donottranslate.xml. Or,
+   you can ignore the issue with a tools:ignore="MissingTranslation"
+   attribute.
+
+   You can tell lint (and other tools) which language is the default language
+   in your res/values/ folder by specifying tools:locale="languageCode" for
+   the root <resources> element in your resource file. (The tools prefix
+   refers to the namespace declaration http://schemas.android.com/tools.)
+
+G:\Portal2Mobile\source-engine\res\values\strings.xml:6: Warning: Did you mean "unknownandlost!!" instead of "unknownandlost11"? [Typos]
+    <string name="srceng_launcher_about_text">\nThanks to nillerusr and jusic for port\nvalve for source engine\n\nNot for commercial use!\nContact Us: unknownandlost11@gmail.com\n\nDonate: https://new.donatepay.ru/@nillerusr\nBTC(Bitcoin): bc1qnjq92jj9uqjtafcx2zvnwd48q89hgtd6w8a6na\nXMR(Monero): 48iXvX61MU24m5VGc77rXQYKmoww3dZh6hn7mEwDaLVTfGhyBKq2teoPpeBq6xvqj4itsGh6EzNTzBty6ZDDevApCFNpsJg</string> <!--- Not available -->
+                                                                                                                                                        ^
+
+   Explanation for issues of type "Typos":
+   This check looks through the string definitions, and if it finds any words
+   that look like likely misspellings, they are flagged.
+
+G:\Portal2Mobile\source-engine\AndroidManifest.xml:14: Error: Avoid hardcoding the debug mode; leaving it out allows debug and release builds to automatically assign one [HardcodedDebugMode]
+    <application android:icon="@drawable/ic_launcher" android:debuggable="true" android:label="@string/srceng_app_name" android:allowAudioPlaybackCapture="true" android:requestLegacyExternalStorage="true">
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedDebugMode":
+   It's best to leave out the android:debuggable attribute from the manifest.
+   If you do, then the tools will automatically insert android:debuggable=true
+   when building an APK to debug on an emulator or device. And when you
+   perform a release build, such as Exporting APK, it will automatically set
+   it to false.
+
+   If on the other hand you specify a specific value in the manifest file,
+   then the tools will always use it. This can lead to accidentally publishing
+   your app with debug information.
+
+   https://goo.gle/HardcodedDebugMode
+
+G:\Portal2Mobile\source-engine\src\me\nillerusr\UpdateService.java:46: Error: Missing PendingIntent mutability flag [UnspecifiedImmutableFlag]
+  PendingIntent pIntent = PendingIntent.getActivity(this, 0, browserIntent, 0);
+                                                                            ~
+
+   Explanation for issues of type "UnspecifiedImmutableFlag":
+   Apps targeting Android 12 and higher must specify either FLAG_IMMUTABLE or
+   FLAG_MUTABLE when constructing a PendingIntent.
+
+   FLAG_IMMUTABLE is available since target SDK 23, and is almost always the
+   best choice. See
+   https://developer.android.com/guide/components/intents-filters#CreateImmuta
+   blePendingIntents for a list of common exceptions to this rule.
+
+   https://developer.android.com/about/versions/12/behavior-changes-12#pending-intent-mutability
+   https://goo.gle/UnspecifiedImmutableFlag
+
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLActivity.java:1836: Warning: Unnecessary; SDK_INT is always >= 17 [ObsoleteSdkInt]
+            if (Build.VERSION.SDK_INT >= 17) {
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+G:\Portal2Mobile\source-engine\src\me\nillerusr\DirchActivity.java:49: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+ static LinearLayout body;
+ ~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:46: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+ static EditText cmdArgs, GamePath = null, EnvEdit, res_width, res_height;
+ ~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:46: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+ static EditText cmdArgs, GamePath = null, EnvEdit, res_width, res_height;
+ ~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:46: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+ static EditText cmdArgs, GamePath = null, EnvEdit, res_width, res_height;
+ ~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:46: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+ static EditText cmdArgs, GamePath = null, EnvEdit, res_width, res_height;
+ ~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:46: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+ static EditText cmdArgs, GamePath = null, EnvEdit, res_width, res_height;
+ ~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:49: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+ static CheckBox useVolumeButtons, check_updates;
+ ~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\LauncherActivity.java:49: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+ static CheckBox useVolumeButtons, check_updates;
+ ~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDL.java:84: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+    protected static Context mContext;
+              ~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLActivity.java:116: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+    protected static View mTextEdit;
+              ~~~~~~
+G:\Portal2Mobile\source-engine\src\org\libsdl\app\SDLActivity.java:118: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+    protected static ViewGroup mLayout;
+              ~~~~~~
+G:\Portal2Mobile\source-engine\src\me\nillerusr\UpdateSystem.java:22: Warning: This field leaks a context object [StaticFieldLeak]
+ Context mContext;
+ ~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\src\com\valvesoftware\ValveActivity2.java:22: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+ private static Activity mSingleton;
+         ~~~~~~
+
+   Explanation for issues of type "StaticFieldLeak":
+   A static field will leak contexts.
+
+   Non-static inner classes have an implicit reference to their outer class.
+   If that outer class is for example a Fragment or Activity, then this
+   reference means that the long-running handler/loader/task will hold a
+   reference to the activity which prevents it from getting garbage
+   collected.
+
+   Similarly, direct field references to activities and fragments from these
+   longer running instances can cause leaks.
+
+   ViewModel classes should never point to Views or non-application Contexts.
+
+G:\Portal2Mobile\source-engine\res\layout\activity_directory_choice.xml:34: Warning: Use a layout_width of 0dp instead of match_parent for better performance [InefficientWeight]
+    android:layout_width="match_parent"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "InefficientWeight":
+   When only a single widget in a LinearLayout defines a weight, it is more
+   efficient to assign a width/height of 0dp to it since it will absorb all
+   the remaining space anyway. With a declared width/height of 0dp it does not
+   have to measure its own size first.
+
+G:\Portal2Mobile\source-engine\res\layout\activity_directory_choice.xml:6: Warning: Possible overdraw: Root element paints background #FF1A1A1A with a theme that also paints a background (inferred theme is @android:style/Theme.Holo) [Overdraw]
+  android:background="#FF1A1A1A"
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:6: Warning: Possible overdraw: Root element paints background #FF252525 with a theme that also paints a background (inferred theme is @android:style/Theme.Holo) [Overdraw]
+ android:background="#FF252525"
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\directory.xml:6: Warning: Possible overdraw: Root element paints background #FF272727 with a theme that also paints a background (inferred theme is @android:style/Theme.Holo) [Overdraw]
+ android:background="#FF272727"
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+G:\Portal2Mobile\source-engine\res\values\colors.xml:4: Warning: The resource R.color.spin_color appears to be unused [UnusedResources]
+ <color name="spin_color">#3F3F3F</color>
+        ~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\spinner_item_v8.xml:3: Warning: The resource R.layout.spinner_item_v8 appears to be unused [UnusedResources]
+<TextView  
+^
+G:\Portal2Mobile\source-engine\res\values\strings.xml:11: Warning: The resource R.string.srceng_launcher_error_missing_obb_a appears to be unused [UnusedResources]
+    <string name="srceng_launcher_error_missing_obb_a">There are no</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:12: Warning: The resource R.string.srceng_launcher_error_missing_obb_b appears to be unused [UnusedResources]
+    <string name="srceng_launcher_error_missing_obb_b">files on the path </string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:13: Warning: The resource R.string.srceng_launcher_error_test_write appears to be unused [UnusedResources]
+    <string name="srceng_launcher_error_test_write">Test write failed, all files will be stored in </string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:21: Warning: The resource R.string.srceng_launcher_game_menu appears to be unused [UnusedResources]
+    <string name="srceng_launcher_game_menu">Game</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:22: Warning: The resource R.string.srceng_launcher_touch_controls appears to be unused [UnusedResources]
+    <string name="srceng_launcher_touch_controls">Show touch controls</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:23: Warning: The resource R.string.srceng_launcher_volume_buttons appears to be unused [UnusedResources]
+    <string name="srceng_launcher_volume_buttons">Use volume buttons</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:24: Warning: The resource R.string.srceng_launcher_volume_buttons_desc appears to be unused [UnusedResources]
+    <string name="srceng_launcher_volume_buttons_desc">Volume up button can bound as L_TRIGGER, and volume down as R_TRIGGER!!!</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:26: Warning: The resource R.string.srceng_launcher_check_updates appears to be unused [UnusedResources]
+    <string name="srceng_launcher_check_updates">Check updates</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:27: Warning: The resource R.string.srceng_launcher_immersive_mode appears to be unused [UnusedResources]
+    <string name="srceng_launcher_immersive_mode">Immersive mode</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:28: Warning: The resource R.string.srceng_launcher_screen_resolution appears to be unused [UnusedResources]
+    <string name="srceng_launcher_screen_resolution">Fixed screen resolution</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:30: Warning: The resource R.string.srceng_game_hl2 appears to be unused [UnusedResources]
+    <string name="srceng_game_hl2">Half-Life 2</string> <!--- Not available -->
+            ~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:31: Warning: The resource R.string.srceng_game_hl2ep1 appears to be unused [UnusedResources]
+    <string name="srceng_game_hl2ep1">Half-Life 2 Episode 1</string> <!--- Not available -->
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:32: Warning: The resource R.string.srceng_game_hl2ep2 appears to be unused [UnusedResources]
+    <string name="srceng_game_hl2ep2">Half-Life 2 Episode 2</string> <!--- Not available -->
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\values\strings.xml:33: Warning: The resource R.string.srceng_game_portal appears to be unused [UnusedResources]
+    <string name="srceng_game_portal">Portal</string> <!--- Not available -->
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+G:\Portal2Mobile\source-engine\res\layout\activity_directory_choice.xml:48: Warning: This LinearLayout layout or its LinearLayout parent is unnecessary; transfer the background attribute to the other view [UselessParent]
+   <LinearLayout
+    ~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_directory_choice.xml:57: Warning: This ScrollView layout or its LinearLayout parent is unnecessary; transfer the background attribute to the other view [UselessParent]
+    <ScrollView
+     ~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:62: Warning: This LinearLayout layout or its LinearLayout parent is unnecessary; transfer the background attribute to the other view [UselessParent]
+  <LinearLayout
+   ~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:80: Warning: This ScrollView layout or its LinearLayout parent is unnecessary; transfer the background attribute to the other view [UselessParent]
+    <ScrollView
+     ~~~~~~~~~~
+
+   Explanation for issues of type "UselessParent":
+   A layout with children that has no siblings, is not a scrollview or a root
+   layout, and does not have a background, can be removed and have its
+   children moved directly into the parent for a flatter and more efficient
+   layout hierarchy.
+
+G:\Portal2Mobile\source-engine\res\drawable-hdpi\ic_launcher.png: Warning: Notification icons must be entirely white [IconColors]
+    G:\Portal2Mobile\source-engine\src\me\nillerusr\UpdateService.java:42: Icon used in notification here
+G:\Portal2Mobile\source-engine\res\drawable-xhdpi\ic_launcher.png: Warning: Notification icons must be entirely white [IconColors]
+    G:\Portal2Mobile\source-engine\src\me\nillerusr\UpdateService.java:42: Icon used in notification here
+G:\Portal2Mobile\source-engine\res\drawable-xxhdpi\ic_launcher.png: Warning: Notification icons must be entirely white [IconColors]
+    G:\Portal2Mobile\source-engine\src\me\nillerusr\UpdateService.java:42: Icon used in notification here
+G:\Portal2Mobile\source-engine\res\drawable-xxxhdpi\ic_launcher.png: Warning: Notification icons must be entirely white [IconColors]
+    G:\Portal2Mobile\source-engine\src\me\nillerusr\UpdateService.java:42: Icon used in notification here
+G:\Portal2Mobile\source-engine\res\drawable\ic_launcher.png: Warning: Notification icons must be entirely white [IconColors]
+    G:\Portal2Mobile\source-engine\src\me\nillerusr\UpdateService.java:42: Icon used in notification here
+
+   Explanation for issues of type "IconColors":
+   Notification icons and Action Bar icons should only white and shades of
+   gray. See the Android Design Guide for more details. Note that the way Lint
+   decides whether an icon is an action bar icon or a notification icon is
+   based on the filename prefix: ic_menu_ for action bar icons, ic_stat_ for
+   notification icons etc. These correspond to the naming conventions
+   documented in https://material.io/design/iconography/
+
+G:\Portal2Mobile\source-engine\res\drawable\folder.png: Warning: Found bitmap drawable res/drawable/folder.png in densityless folder [IconLocation]
+G:\Portal2Mobile\source-engine\res\drawable\ic_launcher.png: Warning: Found bitmap drawable res/drawable/ic_launcher.png in densityless folder [IconLocation]
+
+   Explanation for issues of type "IconLocation":
+   The res/drawable folder is intended for density-independent graphics such
+   as shapes defined in XML. For bitmaps, move it to drawable-mdpi and
+   consider providing higher and lower resolution versions in drawable-ldpi,
+   drawable-hdpi and drawable-xhdpi. If the icon really is density independent
+   (for example a solid color) you can place it in drawable-nodpi.
+
+   https://developer.android.com/guide/practices/screens_support.html
+
+G:\Portal2Mobile\source-engine\res: Warning: Missing density variation folders in res: drawable-mdpi [IconMissingDensityFolder]
+
+   Explanation for issues of type "IconMissingDensityFolder":
+   Icons will look best if a custom version is provided for each of the major
+   screen density classes (low, medium, high, extra-high, extra-extra-high).
+   This lint check identifies folders which are missing, such as
+   drawable-hdpi.
+
+   Low density is not really used much anymore, so this check ignores the ldpi
+   density. To force lint to include it, set the environment variable
+   ANDROID_LINT_INCLUDE_LDPI=true. For more information on current density
+   usage, see https://developer.android.com/about/dashboards
+
+   https://developer.android.com/guide/practices/screens_support.html
+
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:38: Warning: Buttons in button bars should be borderless; use style="?android:attr/buttonBarButtonStyle" (and ?android:attr/buttonBarStyle on the parent) [ButtonStyle]
+  <Button
+   ~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:45: Warning: Buttons in button bars should be borderless; use style="?android:attr/buttonBarButtonStyle" (and ?android:attr/buttonBarStyle on the parent) [ButtonStyle]
+  <Button
+   ~~~~~~
+
+   Explanation for issues of type "ButtonStyle":
+   Button bars typically use a borderless style for the buttons. Set the
+   style="?android:attr/buttonBarButtonStyle" attribute on each of the
+   buttons, and set style="?android:attr/buttonBarStyle" on the parent layout
+
+   https://material.io/components/dialogs/
+
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:96: Warning: Missing autofillHints attribute [Autofill]
+      <EditText
+       ~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:114: Warning: Missing autofillHints attribute [Autofill]
+      <EditText
+       ~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:132: Warning: Missing autofillHints attribute [Autofill]
+      <EditText
+       ~~~~~~~~
+
+   Explanation for issues of type "Autofill":
+   Specify an autofillHints attribute when targeting SDK version 26 or higher
+   or explicitly specify that the view is not important for autofill. Your app
+   can help an autofill service classify the data correctly by providing the
+   meaning of each view that could be autofillable, such as views representing
+   usernames, passwords, credit card fields, email addresses, etc.
+
+   The hints can have any value, but it is recommended to use predefined
+   values like 'username' for a username or 'creditCardNumber' for a credit
+   card number. For a list of all predefined autofill hint constants, see the
+   AUTOFILL_HINT_ constants in the View reference at
+   https://developer.android.com/reference/android/view/View.html.
+
+   You can mark a view unimportant for autofill by specifying an
+   importantForAutofill attribute on that view or a parent view. See
+   https://developer.android.com/reference/android/view/View.html#setImportant
+   ForAutofill(int).
+
+   https://developer.android.com/guide/topics/text/autofill.html
+
+G:\Portal2Mobile\source-engine\src\me\nillerusr\DirchActivity.java:53: Warning: DirchActivity#onTouch should call View#performClick when a click is detected [ClickableViewAccessibility]
+ public boolean onTouch(View v, MotionEvent event)
+                ~~~~~~~
+
+   Explanation for issues of type "ClickableViewAccessibility":
+   If a View that overrides onTouchEvent or uses an OnTouchListener does not
+   also implement performClick and call it when clicks are detected, the View
+   may not handle accessibility actions properly. Logic handling the click
+   actions should ideally be placed in View#performClick as some accessibility
+   services invoke performClick when a click action should occur.
+
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:17: Warning: Missing contentDescription attribute on image [ContentDescription]
+  <ImageView
+   ~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\directory.xml:11: Warning: Missing contentDescription attribute on image [ContentDescription]
+ <ImageView
+  ~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\update_notify.xml:6: Warning: Missing contentDescription attribute on image [ContentDescription]
+<ImageView
+ ~~~~~~~~~
+
+   Explanation for issues of type "ContentDescription":
+   Non-textual widgets like ImageViews and ImageButtons should use the
+   contentDescription attribute to specify a textual description of the widget
+   such that screen readers and other accessibility tools can adequately
+   describe the user interface.
+
+   Note that elements in application screens that are purely decorative and do
+   not provide any content or enable a user action should not have
+   accessibility content descriptions. In this case, set their descriptions to
+   @null. If your app's minSdkVersion is 16 or higher, you can instead set
+   these graphical elements' android:importantForAccessibility attributes to
+   no.
+
+   Note that for text fields, you should not set both the hint and the
+   contentDescription attributes since the hint will never be shown. Just set
+   the hint.
+
+   https://developer.android.com/guide/topics/ui/accessibility/apps#special-cases
+
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:96: Warning: Missing accessibility label: provide either a view with an android:labelFor that references this view or provide an android:hint [LabelFor]
+      <EditText
+       ~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:114: Warning: Missing accessibility label: provide either a view with an android:labelFor that references this view or provide an android:hint [LabelFor]
+      <EditText
+       ~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:132: Warning: Missing accessibility label: provide either a view with an android:labelFor that references this view or provide an android:hint [LabelFor]
+      <EditText
+       ~~~~~~~~
+
+   Explanation for issues of type "LabelFor":
+   Editable text fields should provide an android:hint or, provided your
+   minSdkVersion is at least 17, they may be referenced by a view with a
+   android:labelFor attribute.
+
+   When using android:labelFor, be sure to provide an android:text or an
+   android:contentDescription.
+
+   If your view is labeled but by a label in a different layout which includes
+   this one, just suppress this warning from lint.
+
+G:\Portal2Mobile\source-engine\src\me\nillerusr\DirchActivity.java:148: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+      LauncherActivity.GamePath.setText(cur_dir+"/");
+                                        ~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+G:\Portal2Mobile\source-engine\res\layout\activity_directory_choice.xml:21: Warning: Hardcoded string "Dir???", should use @string resource [HardcodedText]
+    android:text="Dir???"
+    ~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:102: Warning: Hardcoded string "-console", should use @string resource [HardcodedText]
+       android:text="-console"
+       ~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:118: Warning: Hardcoded string "LIBGL_USEVBO=0", should use @string resource [HardcodedText]
+       android:text="LIBGL_USEVBO=0"
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:138: Warning: Hardcoded string "/sdcard/srceng/", should use @string resource [HardcodedText]
+       android:text="/sdcard/srceng/"
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:13: Warning: When you define paddingLeft you should probably also define paddingRight for right-to-left symmetry [RtlSymmetry]
+  android:paddingLeft="10dp"
+  ~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\directory.xml:18: Warning: When you define paddingRight you should probably also define paddingLeft for right-to-left symmetry [RtlSymmetry]
+  android:paddingRight="5dip"
+  ~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RtlSymmetry":
+   If you specify padding or margin on the left side of a layout, you should
+   probably also specify padding on the right side (and vice versa) for
+   right-to-left layout symmetry.
+
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:13: Warning: Consider replacing android:paddingLeft with android:paddingStart="10dp" to better support right-to-left layouts [RtlHardcoded]
+  android:paddingLeft="10dp"
+  ~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:19: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="5dp" to better support right-to-left layouts [RtlHardcoded]
+   android:layout_marginRight="5dp"
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:21: Warning: Use "start" instead of "left" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+   android:layout_gravity="left"
+                           ~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:93: Warning: Consider replacing android:layout_marginLeft with android:layout_marginStart="5dp" to better support right-to-left layouts [RtlHardcoded]
+       android:layout_marginLeft="5dp"
+       ~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:111: Warning: Consider replacing android:layout_marginLeft with android:layout_marginStart="5dp" to better support right-to-left layouts [RtlHardcoded]
+       android:layout_marginLeft="5dp"
+       ~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\activity_launcher.xml:129: Warning: Consider replacing android:layout_marginLeft with android:layout_marginStart="5dp" to better support right-to-left layouts [RtlHardcoded]
+       android:layout_marginLeft="5dp"
+       ~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\directory.xml:13: Warning: Use "start" instead of "left" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+  android:gravity="left"
+                   ~~~~
+G:\Portal2Mobile\source-engine\res\layout\directory.xml:18: Warning: Consider replacing android:paddingRight with android:paddingEnd="5dip" to better support right-to-left layouts [RtlHardcoded]
+  android:paddingRight="5dip"
+  ~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\spinner_item_v8.xml:8: Warning: Use "start" instead of "left" to ensure correct behavior in right-to-left locales [RtlHardcoded]
+ android:gravity="left"
+                  ~~~~
+G:\Portal2Mobile\source-engine\res\layout\update_notify.xml:11: Warning: Consider replacing android:layout_alignParentLeft with android:layout_alignParentStart="true" to better support right-to-left layouts [RtlHardcoded]
+    android:layout_alignParentLeft="true"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\update_notify.xml:12: Warning: Consider replacing android:layout_marginRight with android:layout_marginEnd="10dp" to better support right-to-left layouts [RtlHardcoded]
+    android:layout_marginRight="10dp" />
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\update_notify.xml:18: Warning: Consider replacing android:layout_toRightOf with android:layout_toEndOf="@id/image" to better support right-to-left layouts [RtlHardcoded]
+    android:layout_toRightOf="@id/image"
+    ~~~~~~~~~~~~~~~~~~~~~~~~
+G:\Portal2Mobile\source-engine\res\layout\update_notify.xml:27: Warning: Consider replacing android:layout_toRightOf with android:layout_toEndOf="@id/image" to better support right-to-left layouts [RtlHardcoded]
+    android:layout_toRightOf="@id/image"
+    ~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RtlHardcoded":
+   Using Gravity#LEFT and Gravity#RIGHT can lead to problems when a layout is
+   rendered in locales where text flows from right to left. Use Gravity#START
+   and Gravity#END instead. Similarly, in XML gravity and layout_gravity
+   attributes, use start rather than left.
+
+   For XML attributes such as paddingLeft and layout_marginLeft, use
+   paddingStart and layout_marginStart. NOTE: If your minSdkVersion is less
+   than 17, you should add both the older left/right attributes as well as the
+   new start/end attributes. On older platforms, where RTL is not supported
+   and the start/end attributes are unknown and therefore ignored, you need
+   the older left/right attributes. There is a separate lint check which
+   catches that type of error.
+
+   (Note: For Gravity#LEFT and Gravity#START, you can use these constants even
+   when targeting older platforms, because the start bitmask is a superset of
+   the left bitmask. Therefore, you can use gravity="start" rather than
+   gravity="left|start".)
+
+41 errors, 113 warnings

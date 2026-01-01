@@ -1,4 +1,4 @@
-#Fri Jan 02 02:08:01 MSK 2026
+#Fri Jan 02 02:32:07 MSK 2026
 base.0=G\:\\Portal2Mobile\\source-engine\\build\\intermediates\\dex\\debug\\mergeDexDebug\\classes.dex
 renamed.0=classes.dex
 path.0=classes.dex

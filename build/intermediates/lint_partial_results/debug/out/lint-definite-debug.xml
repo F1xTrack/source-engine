@@ -1,0 +1,1465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.1.1" type="incidents">
+
+    <incident
+        id="GradleOverrides"
+        severity="warning"
+        message="This `minSdkVersion` value (`17`) is not used; it is always overridden by the value specified in the Gradle build script (`17`)">
+        <location
+            file="${:*debug*sourceProvider*0*manifest*0}"
+            line="13"
+            column="15"
+            startOffset="991"
+            endLine="13"
+            endColumn="41"
+            endOffset="1017"/>
+    </incident>
+
+    <incident
+        id="GradleOverrides"
+        severity="warning"
+        message="This `targetSdkVersion` value (`33`) is not used; it is always overridden by the value specified in the Gradle build script (`33`)">
+        <location
+            file="${:*debug*sourceProvider*0*manifest*0}"
+            line="13"
+            column="42"
+            startOffset="1018"
+            endLine="13"
+            endColumn="71"
+            endOffset="1047"/>
+    </incident>
+
+    <incident
+        id="OldTargetApi"
+        severity="warning"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details.">
+        <fix-replace
+            description="Update targetSdkVersion to 36"
+            oldPattern="targetSdkVersion\s*=\s*[&quot;&apos;](.*)[&quot;&apos;]"
+            replacement="36"/>
+        <location
+            file="${:*debug*sourceProvider*0*manifest*0}"
+            line="13"
+            column="42"
+            startOffset="1018"
+            endLine="13"
+            endColumn="71"
+            endOffset="1047"/>
+    </incident>
+
+    <incident
+        id="HardcodedDebugMode"
+        severity="fatal"
+        message="Avoid hardcoding the debug mode; leaving it out allows debug and release builds to automatically assign one">
+        <location
+            file="${:*debug*sourceProvider*0*manifest*0}"
+            line="14"
+            column="55"
+            startOffset="1106"
+            endLine="14"
+            endColumn="80"
+            endOffset="1131"/>
+    </incident>
+
+    <incident
+        id="RedundantLabel"
+        severity="warning"
+        message="Redundant label can be removed">
+        <fix-attribute
+            description="Delete label"
+            namespace="http://schemas.android.com/apk/res/android"
+            attribute="label"/>
+        <location
+            file="${:*debug*sourceProvider*0*manifest*0}"
+            line="15"
+            column="19"
+            startOffset="1277"
+            endLine="15"
+            endColumn="58"
+            endOffset="1316"/>
+    </incident>
+
+    <incident
+        id="RedundantLabel"
+        severity="warning"
+        message="Redundant label can be removed">
+        <fix-attribute
+            description="Delete label"
+            namespace="http://schemas.android.com/apk/res/android"
+            attribute="label"/>
+        <location
+            file="${:*debug*sourceProvider*0*manifest*0}"
+            line="27"
+            column="165"
+            startOffset="2226"
+            endLine="27"
+            endColumn="204"
+            endOffset="2265"/>
+    </incident>
+
+    <incident
+        id="MissingLeanbackLauncher"
+        severity="error"
+        message="Expecting an activity to have `android.intent.category.LEANBACK_LAUNCHER` intent filter">
+        <location
+            file="${:*debug*sourceProvider*0*manifest*0}"
+            line="2"
+            column="2"
+            startOffset="57"
+            endLine="2"
+            endColumn="10"
+            endOffset="65"/>
+    </incident>
+
+    <incident
+        id="PermissionImpliesUnsupportedHardware"
+        severity="warning"
+        message="Permission exists without corresponding hardware `&lt;uses-feature android:name=&quot;android.hardware.microphone&quot; required=&quot;false&quot;>` tag">
+        <fix-data featureName="android.hardware.microphone"/>
+        <location
+            file="${:*debug*sourceProvider*0*manifest*0}"
+            line="8"
+            column="6"
+            startOffset="585"
+            endLine="8"
+            endColumn="21"
+            endOffset="600"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Dir???&quot;, should use `@string` resource">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_directory_choice.xml"
+            line="21"
+            column="5"
+            startOffset="779"
+            endLine="21"
+            endColumn="26"
+            endOffset="800"/>
+    </incident>
+
+    <incident
+        id="InefficientWeight"
+        severity="warning"
+        message="Use a `layout_width` of `0dp` instead of `match_parent` for better performance">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_directory_choice.xml"
+            line="34"
+            column="5"
+            startOffset="1183"
+            endLine="34"
+            endColumn="40"
+            endOffset="1218"/>
+    </incident>
+
+    <incident
+        id="UselessParent"
+        severity="warning"
+        message="This `LinearLayout` layout or its `LinearLayout` parent is unnecessary; transfer the `background` attribute to the other view">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_directory_choice.xml"
+            line="48"
+            column="5"
+            startOffset="1677"
+            endLine="48"
+            endColumn="17"
+            endOffset="1689"/>
+    </incident>
+
+    <incident
+        id="UselessParent"
+        severity="warning"
+        message="This `ScrollView` layout or its `LinearLayout` parent is unnecessary; transfer the `background` attribute to the other view">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_directory_choice.xml"
+            line="57"
+            column="6"
+            startOffset="1976"
+            endLine="57"
+            endColumn="16"
+            endOffset="1986"/>
+    </incident>
+
+    <incident
+        id="ScrollViewSize"
+        severity="warning"
+        message="This LinearLayout should use `android:layout_height=&quot;wrap_content&quot;`">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_directory_choice.xml"
+            line="64"
+            column="7"
+            startOffset="2223"
+            endLine="64"
+            endColumn="43"
+            endOffset="2259"/>
+    </incident>
+
+    <incident
+        id="ContentDescription"
+        severity="warning"
+        message="Missing `contentDescription` attribute on image">
+        <fix-alternatives>
+            <fix-attribute
+                description="Set contentDescription"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="contentDescription"
+                value="TODO"
+                dot="4"
+                mark="0"/>
+            <fix-attribute
+                description="Set importantForAccessibility=&quot;no&quot;"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="importantForAccessibility"
+                value="no"/>
+        </fix-alternatives>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="17"
+            column="4"
+            startOffset="625"
+            endLine="17"
+            endColumn="13"
+            endOffset="634"/>
+    </incident>
+
+    <incident
+        id="ButtonStyle"
+        severity="warning"
+        message="Buttons in button bars should be borderless; use `style=&quot;?android:attr/buttonBarButtonStyle&quot;` (and `?android:attr/buttonBarStyle` on the parent)">
+        <fix-composite
+            description="Make borderless">
+            <fix-attribute
+                description="Set style=&quot;?android:attr/buttonBarStyle&quot;"
+                attribute="style"
+                value="?android:attr/buttonBarStyle">
+                <range
+                    file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+                    startOffset="1082"
+                    endOffset="1816"/>
+            </fix-attribute>
+            <fix-attribute
+                description="Set style=&quot;?android:attr/buttonBarButtonStyle&quot;"
+                attribute="style"
+                value="?android:attr/buttonBarButtonStyle">
+                <range
+                    file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+                    startOffset="1320"
+                    endOffset="1556"/>
+            </fix-attribute>
+            <fix-attribute
+                description="Set style=&quot;?android:attr/buttonBarButtonStyle&quot;"
+                attribute="style"
+                value="?android:attr/buttonBarButtonStyle">
+                <range
+                    file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+                    startOffset="1560"
+                    endOffset="1798"/>
+            </fix-attribute>
+        </fix-composite>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="38"
+            column="4"
+            startOffset="1321"
+            endLine="38"
+            endColumn="10"
+            endOffset="1327"/>
+    </incident>
+
+    <incident
+        id="ButtonStyle"
+        severity="warning"
+        message="Buttons in button bars should be borderless; use `style=&quot;?android:attr/buttonBarButtonStyle&quot;` (and `?android:attr/buttonBarStyle` on the parent)">
+        <fix-composite
+            description="Make borderless">
+            <fix-attribute
+                description="Set style=&quot;?android:attr/buttonBarStyle&quot;"
+                attribute="style"
+                value="?android:attr/buttonBarStyle">
+                <range
+                    file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+                    startOffset="1082"
+                    endOffset="1816"/>
+            </fix-attribute>
+            <fix-attribute
+                description="Set style=&quot;?android:attr/buttonBarButtonStyle&quot;"
+                attribute="style"
+                value="?android:attr/buttonBarButtonStyle">
+                <range
+                    file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+                    startOffset="1320"
+                    endOffset="1556"/>
+            </fix-attribute>
+            <fix-attribute
+                description="Set style=&quot;?android:attr/buttonBarButtonStyle&quot;"
+                attribute="style"
+                value="?android:attr/buttonBarButtonStyle">
+                <range
+                    file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+                    startOffset="1560"
+                    endOffset="1798"/>
+            </fix-attribute>
+        </fix-composite>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="45"
+            column="4"
+            startOffset="1561"
+            endLine="45"
+            endColumn="10"
+            endOffset="1567"/>
+    </incident>
+
+    <incident
+        id="UselessParent"
+        severity="warning"
+        message="This `LinearLayout` layout or its `LinearLayout` parent is unnecessary; transfer the `background` attribute to the other view">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="62"
+            column="4"
+            startOffset="2113"
+            endLine="62"
+            endColumn="16"
+            endOffset="2125"/>
+    </incident>
+
+    <incident
+        id="UselessParent"
+        severity="warning"
+        message="This `ScrollView` layout or its `LinearLayout` parent is unnecessary; transfer the `background` attribute to the other view">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="80"
+            column="6"
+            startOffset="2710"
+            endLine="80"
+            endColumn="16"
+            endOffset="2720"/>
+    </incident>
+
+    <incident
+        id="ScrollViewSize"
+        severity="warning"
+        message="This LinearLayout should use `android:layout_height=&quot;wrap_content&quot;`">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="87"
+            column="7"
+            startOffset="2935"
+            endLine="87"
+            endColumn="42"
+            endOffset="2970"/>
+    </incident>
+
+    <incident
+        id="Autofill"
+        severity="warning"
+        message="Missing `autofillHints` attribute">
+        <fix-alternatives>
+            <fix-attribute
+                description="Set autofillHints"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="autofillHints"
+                value=""
+                dot="0"
+                mark="0"/>
+            <fix-attribute
+                description="Set importantForAutofill=&quot;no&quot;"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="importantForAutofill"
+                value="no"/>
+        </fix-alternatives>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="96"
+            column="8"
+            startOffset="3333"
+            endLine="96"
+            endColumn="16"
+            endOffset="3341"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;-console&quot;, should use `@string` resource">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="102"
+            column="8"
+            startOffset="3540"
+            endLine="102"
+            endColumn="31"
+            endOffset="3563"/>
+    </incident>
+
+    <incident
+        id="Autofill"
+        severity="warning"
+        message="Missing `autofillHints` attribute">
+        <fix-alternatives>
+            <fix-attribute
+                description="Set autofillHints"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="autofillHints"
+                value=""
+                dot="0"
+                mark="0"/>
+            <fix-attribute
+                description="Set importantForAutofill=&quot;no&quot;"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="importantForAutofill"
+                value="no"/>
+        </fix-alternatives>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="114"
+            column="8"
+            startOffset="4053"
+            endLine="114"
+            endColumn="16"
+            endOffset="4061"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;LIBGL_USEVBO=0&quot;, should use `@string` resource">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="118"
+            column="8"
+            startOffset="4195"
+            endLine="118"
+            endColumn="37"
+            endOffset="4224"/>
+    </incident>
+
+    <incident
+        id="Autofill"
+        severity="warning"
+        message="Missing `autofillHints` attribute">
+        <fix-alternatives>
+            <fix-attribute
+                description="Set autofillHints"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="autofillHints"
+                value=""
+                dot="0"
+                mark="0"/>
+            <fix-attribute
+                description="Set importantForAutofill=&quot;no&quot;"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="importantForAutofill"
+                value="no"/>
+        </fix-alternatives>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="132"
+            column="8"
+            startOffset="4782"
+            endLine="132"
+            endColumn="16"
+            endOffset="4790"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;/sdcard/srceng/&quot;, should use `@string` resource">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="138"
+            column="8"
+            startOffset="4990"
+            endLine="138"
+            endColumn="38"
+            endOffset="5020"/>
+    </incident>
+
+    <incident
+        id="ContentDescription"
+        severity="warning"
+        message="Missing `contentDescription` attribute on image">
+        <fix-alternatives>
+            <fix-attribute
+                description="Set contentDescription"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="contentDescription"
+                value="TODO"
+                dot="4"
+                mark="0"/>
+            <fix-attribute
+                description="Set importantForAccessibility=&quot;no&quot;"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="importantForAccessibility"
+                value="no"/>
+        </fix-alternatives>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/directory.xml"
+            line="11"
+            column="3"
+            startOffset="388"
+            endLine="11"
+            endColumn="12"
+            endOffset="397"/>
+    </incident>
+
+    <incident
+        id="ContentDescription"
+        severity="warning"
+        message="Missing `contentDescription` attribute on image">
+        <fix-alternatives>
+            <fix-attribute
+                description="Set contentDescription"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="contentDescription"
+                value="TODO"
+                dot="4"
+                mark="0"/>
+            <fix-attribute
+                description="Set importantForAccessibility=&quot;no&quot;"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="importantForAccessibility"
+                value="no"/>
+        </fix-alternatives>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/update_notify.xml"
+            line="6"
+            column="2"
+            startOffset="201"
+            endLine="6"
+            endColumn="11"
+            endOffset="210"/>
+    </incident>
+
+    <incident
+        id="Typos"
+        severity="warning"
+        message="Did you mean &quot;unknownandlost!!&quot; instead of &quot;unknownandlost11&quot;?">
+        <fix-replace
+            description="Replace with &quot;unknownandlost!!&quot;"
+            oldString="unknownandlost11"
+            replacement="unknownandlost!!">
+            <range
+                file="${:*debug*sourceProvider*0*resDir*0}/values/strings.xml"
+                startOffset="217"
+                endOffset="564"/>
+        </fix-replace>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="6"
+            column="153"
+            startOffset="323"
+            endLine="6"
+            endColumn="153"
+            endOffset="337"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/com/valvesoftware/ValveActivity2.java"
+            line="22"
+            column="10"
+            startOffset="660"
+            endLine="22"
+            endColumn="16"
+            endOffset="666"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/com/valvesoftware/ValveActivity2.java"
+            line="42"
+            column="22"
+            startOffset="1221"
+            endLine="42"
+            endColumn="33"
+            endOffset="1232"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/com/valvesoftware/ValveActivity2.java"
+            line="59"
+            column="40"
+            startOffset="1528"
+            endLine="59"
+            endColumn="51"
+            endOffset="1539"/>
+    </incident>
+
+    <incident
+        id="ClickableViewAccessibility"
+        severity="warning"
+        message="`DirchActivity#onTouch` should call `View#performClick` when a click is detected">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/DirchActivity.java"
+            line="53"
+            column="17"
+            startOffset="1629"
+            endLine="53"
+            endColumn="24"
+            endOffset="1636"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/DirchActivity.java"
+            line="49"
+            column="2"
+            startOffset="1542"
+            endLine="49"
+            endColumn="8"
+            endOffset="1548"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toUpperCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/DirchActivity.java"
+            line="82"
+            column="31"
+            startOffset="2434"
+            endLine="82"
+            endColumn="42"
+            endOffset="2445"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toUpperCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/DirchActivity.java"
+            line="82"
+            column="73"
+            startOffset="2476"
+            endLine="82"
+            endColumn="84"
+            endOffset="2487"/>
+    </incident>
+
+    <incident
+        id="ResourceType"
+        severity="error"
+        message="Expected resource of type style">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/DirchActivity.java"
+            line="132"
+            column="19"
+            startOffset="3822"
+            endLine="132"
+            endColumn="27"
+            endOffset="3830"/>
+    </incident>
+
+    <incident
+        id="ResourceType"
+        severity="error"
+        message="Expected resource of type style">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/DirchActivity.java"
+            line="134"
+            column="19"
+            startOffset="3858"
+            endLine="134"
+            endColumn="27"
+            endOffset="3866"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/DirchActivity.java"
+            line="148"
+            column="41"
+            startOffset="4340"
+            endLine="148"
+            endColumn="52"
+            endOffset="4351"/>
+    </incident>
+
+    <incident
+        id="ApplySharedPref"
+        severity="warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background">
+        <fix-replace
+            description="Replace commit() with apply()"
+            oldPattern="(commit)\s*\("
+            replacement="apply"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/DirchActivity.java"
+            line="151"
+            column="13"
+            startOffset="4467"
+            endLine="151"
+            endColumn="21"
+            endOffset="4475"/>
+    </incident>
+
+    <incident
+        id="ApplySharedPref"
+        severity="warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background">
+        <fix-replace
+            description="Replace commit() with apply()"
+            oldPattern="(commit)\s*\("
+            replacement="apply"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/ExtractAssets.java"
+            line="78"
+            column="11"
+            startOffset="2079"
+            endLine="78"
+            endColumn="19"
+            endOffset="2087"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="46"
+            column="2"
+            startOffset="1207"
+            endLine="46"
+            endColumn="8"
+            endOffset="1213"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="46"
+            column="2"
+            startOffset="1207"
+            endLine="46"
+            endColumn="8"
+            endOffset="1213"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="46"
+            column="2"
+            startOffset="1207"
+            endLine="46"
+            endColumn="8"
+            endOffset="1213"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="46"
+            column="2"
+            startOffset="1207"
+            endLine="46"
+            endColumn="8"
+            endOffset="1213"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="46"
+            column="2"
+            startOffset="1207"
+            endLine="46"
+            endColumn="8"
+            endOffset="1213"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="49"
+            column="2"
+            startOffset="1393"
+            endLine="49"
+            endColumn="8"
+            endOffset="1399"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="49"
+            column="2"
+            startOffset="1393"
+            endLine="49"
+            endColumn="8"
+            endOffset="1399"/>
+    </incident>
+
+    <incident
+        id="SdCardPath"
+        severity="warning"
+        message="Do not hardcode &quot;/sdcard/&quot;; use `Environment.getExternalStorageDirectory().getPath()` instead">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="80"
+            column="11"
+            startOffset="2585"
+            endLine="80"
+            endColumn="21"
+            endOffset="2595"/>
+    </incident>
+
+    <incident
+        id="ResourceType"
+        severity="error"
+        message="Expected resource of type style">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="142"
+            column="19"
+            startOffset="4046"
+            endLine="142"
+            endColumn="29"
+            endOffset="4056"/>
+    </incident>
+
+    <incident
+        id="ResourceType"
+        severity="error"
+        message="Expected resource of type style">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="144"
+            column="19"
+            startOffset="4084"
+            endLine="144"
+            endColumn="29"
+            endOffset="4094"/>
+    </incident>
+
+    <incident
+        id="WrongConstant"
+        severity="error"
+        message="Must be one or more of: Intent.FLAG_GRANT_READ_URI_PERMISSION, Intent.FLAG_GRANT_WRITE_URI_PERMISSION, Intent.FLAG_FROM_BACKGROUND, Intent.FLAG_DEBUG_LOG_RESOLUTION, Intent.FLAG_EXCLUDE_STOPPED_PACKAGES, Intent.FLAG_INCLUDE_STOPPED_PACKAGES, Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION, Intent.FLAG_GRANT_PREFIX_URI_PERMISSION, Intent.FLAG_ACTIVITY_MATCH_EXTERNAL, Intent.FLAG_ACTIVITY_NO_HISTORY, Intent.FLAG_ACTIVITY_SINGLE_TOP, Intent.FLAG_ACTIVITY_NEW_TASK, Intent.FLAG_ACTIVITY_MULTIPLE_TASK, Intent.FLAG_ACTIVITY_CLEAR_TOP, Intent.FLAG_ACTIVITY_FORWARD_RESULT, Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP, Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS, Intent.FLAG_ACTIVITY_BROUGHT_TO_FRONT, Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED, Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NEW_DOCUMENT, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NO_USER_ACTION, Intent.FLAG_ACTIVITY_REORDER_TO_FRONT, Intent.FLAG_ACTIVITY_NO_ANIMATION, Intent.FLAG_ACTIVITY_CLEAR_TASK, Intent.FLAG_ACTIVITY_TASK_ON_HOME, Intent.FLAG_ACTIVITY_RETAIN_IN_RECENTS, Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT, Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER, Intent.FLAG_ACTIVITY_REQUIRE_DEFAULT, Intent.FLAG_RECEIVER_REGISTERED_ONLY, Intent.FLAG_RECEIVER_REPLACE_PENDING, Intent.FLAG_RECEIVER_FOREGROUND, Intent.FLAG_RECEIVER_NO_ABORT, Intent.FLAG_RECEIVER_VISIBLE_TO_INSTANT_APPS">
+        <fix-replace
+            description="Change to Intent.FLAG_ACTIVITY_NEW_TASK (268435456)"
+            replacement="android.content.Intent.FLAG_ACTIVITY_NEW_TASK"
+            shortenNames="true"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="198"
+            column="21"
+            startOffset="6139"
+            endLine="198"
+            endColumn="30"
+            endOffset="6148"/>
+    </incident>
+
+    <incident
+        id="ApplySharedPref"
+        severity="warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background">
+        <fix-replace
+            description="Replace commit() with apply()"
+            oldPattern="(commit)\s*\("
+            replacement="apply"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="261"
+            column="10"
+            startOffset="8116"
+            endLine="261"
+            endColumn="18"
+            endOffset="8124"/>
+    </incident>
+
+    <incident
+        id="WrongConstant"
+        severity="error"
+        message="Must be one or more of: Intent.FLAG_GRANT_READ_URI_PERMISSION, Intent.FLAG_GRANT_WRITE_URI_PERMISSION, Intent.FLAG_FROM_BACKGROUND, Intent.FLAG_DEBUG_LOG_RESOLUTION, Intent.FLAG_EXCLUDE_STOPPED_PACKAGES, Intent.FLAG_INCLUDE_STOPPED_PACKAGES, Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION, Intent.FLAG_GRANT_PREFIX_URI_PERMISSION, Intent.FLAG_ACTIVITY_MATCH_EXTERNAL, Intent.FLAG_ACTIVITY_NO_HISTORY, Intent.FLAG_ACTIVITY_SINGLE_TOP, Intent.FLAG_ACTIVITY_NEW_TASK, Intent.FLAG_ACTIVITY_MULTIPLE_TASK, Intent.FLAG_ACTIVITY_CLEAR_TOP, Intent.FLAG_ACTIVITY_FORWARD_RESULT, Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP, Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS, Intent.FLAG_ACTIVITY_BROUGHT_TO_FRONT, Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED, Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NEW_DOCUMENT, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NO_USER_ACTION, Intent.FLAG_ACTIVITY_REORDER_TO_FRONT, Intent.FLAG_ACTIVITY_NO_ANIMATION, Intent.FLAG_ACTIVITY_CLEAR_TASK, Intent.FLAG_ACTIVITY_TASK_ON_HOME, Intent.FLAG_ACTIVITY_RETAIN_IN_RECENTS, Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT, Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER, Intent.FLAG_ACTIVITY_REQUIRE_DEFAULT, Intent.FLAG_RECEIVER_REGISTERED_ONLY, Intent.FLAG_RECEIVER_REPLACE_PENDING, Intent.FLAG_RECEIVER_FOREGROUND, Intent.FLAG_RECEIVER_NO_ABORT, Intent.FLAG_RECEIVER_VISIBLE_TO_INSTANT_APPS">
+        <fix-replace
+            description="Change to Intent.FLAG_ACTIVITY_NEW_TASK (268435456)"
+            replacement="android.content.Intent.FLAG_ACTIVITY_NEW_TASK"
+            shortenNames="true"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/LauncherActivity.java"
+            line="264"
+            column="19"
+            startOffset="8217"
+            endLine="264"
+            endColumn="28"
+            endOffset="8226"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="This field leaks a context object">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/UpdateSystem.java"
+            line="22"
+            column="2"
+            startOffset="655"
+            endLine="22"
+            endColumn="19"
+            endOffset="672"/>
+    </incident>
+
+    <incident
+        id="SuspiciousIndentation"
+        severity="warning"
+        message="The indentation string here is different from on the previous line (`&quot; &quot;` vs `\t`)">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/UpdateSystem.java"
+            line="46"
+            column="1"
+            startOffset="1369"
+            endLine="46"
+            endColumn="3"
+            endOffset="1371"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/UpdateSystem.java"
+            line="33"
+            column="1"
+            startOffset="979"
+            endLine="33"
+            endColumn="3"
+            endOffset="981"
+            message="Previous line indentation here"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDL.java"
+            line="84"
+            column="15"
+            startOffset="3230"
+            endLine="84"
+            endColumn="21"
+            endOffset="3236"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="116"
+            column="15"
+            startOffset="4117"
+            endLine="116"
+            endColumn="21"
+            endOffset="4123"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="118"
+            column="15"
+            startOffset="4205"
+            endLine="118"
+            endColumn="21"
+            endOffset="4211"/>
+    </incident>
+
+    <incident
+        id="SuspiciousIndentation"
+        severity="error"
+        message="Suspicious indentation: This is indented but is not nested under the previous expression (`if (Build.VERSION.SD`...)">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="354"
+            column="9"
+            startOffset="12827"
+            endLine="354"
+            endColumn="52"
+            endOffset="12870"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="350"
+            column="5"
+            startOffset="12688"
+            endLine="350"
+            endColumn="37"
+            endOffset="12720"
+            message="Previous statement here"/>
+    </incident>
+
+    <incident
+        id="WrongConstant"
+        severity="error"
+        message="Must be one or more of: Intent.FLAG_GRANT_READ_URI_PERMISSION, Intent.FLAG_GRANT_WRITE_URI_PERMISSION, Intent.FLAG_FROM_BACKGROUND, Intent.FLAG_DEBUG_LOG_RESOLUTION, Intent.FLAG_EXCLUDE_STOPPED_PACKAGES, Intent.FLAG_INCLUDE_STOPPED_PACKAGES, Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION, Intent.FLAG_GRANT_PREFIX_URI_PERMISSION, Intent.FLAG_ACTIVITY_MATCH_EXTERNAL, Intent.FLAG_ACTIVITY_NO_HISTORY, Intent.FLAG_ACTIVITY_SINGLE_TOP, Intent.FLAG_ACTIVITY_NEW_TASK, Intent.FLAG_ACTIVITY_MULTIPLE_TASK, Intent.FLAG_ACTIVITY_CLEAR_TOP, Intent.FLAG_ACTIVITY_FORWARD_RESULT, Intent.FLAG_ACTIVITY_PREVIOUS_IS_TOP, Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS, Intent.FLAG_ACTIVITY_BROUGHT_TO_FRONT, Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED, Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NEW_DOCUMENT, Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET, Intent.FLAG_ACTIVITY_NO_USER_ACTION, Intent.FLAG_ACTIVITY_REORDER_TO_FRONT, Intent.FLAG_ACTIVITY_NO_ANIMATION, Intent.FLAG_ACTIVITY_CLEAR_TASK, Intent.FLAG_ACTIVITY_TASK_ON_HOME, Intent.FLAG_ACTIVITY_RETAIN_IN_RECENTS, Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT, Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER, Intent.FLAG_ACTIVITY_REQUIRE_DEFAULT, Intent.FLAG_RECEIVER_REGISTERED_ONLY, Intent.FLAG_RECEIVER_REPLACE_PENDING, Intent.FLAG_RECEIVER_FOREGROUND, Intent.FLAG_RECEIVER_NO_ABORT, Intent.FLAG_RECEIVER_VISIBLE_TO_INSTANT_APPS">
+        <fix-replace
+            description="Change to Intent.FLAG_ACTIVITY_NEW_TASK (268435456)"
+            replacement="android.content.Intent.FLAG_ACTIVITY_NEW_TASK"
+            shortenNames="true"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="306"
+            column="22"
+            startOffset="11281"
+            endLine="306"
+            endColumn="31"
+            endOffset="11290"/>
+    </incident>
+
+    <incident
+        id="WrongConstant"
+        severity="error"
+        message="Must be one of: LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT, LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES, LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER, LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS">
+        <fix-alternatives>
+            <fix-replace
+                description="Change to LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES (1)"
+                replacement="android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES"
+                shortenNames="true"/>
+            <fix-replace
+                description="Change to LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT"
+                replacement="android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT"
+                shortenNames="true"/>
+            <fix-replace
+                description="Change to LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER"
+                replacement="android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER"
+                shortenNames="true"/>
+            <fix-replace
+                description="Change to LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS"
+                replacement="android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS"
+                shortenNames="true"/>
+        </fix-alternatives>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="351"
+            column="65"
+            startOffset="12785"
+            endLine="351"
+            endColumn="66"
+            endOffset="12786"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; SDK_INT is always >= 17">
+        <fix-data conditional="true"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="1836"
+            column="17"
+            startOffset="64547"
+            endLine="1836"
+            endColumn="44"
+            endOffset="64574"/>
+    </incident>
+
+    <incident
+        id="SuspiciousIndentation"
+        severity="error"
+        message="Suspicious indentation: This is indented but is not nested under the previous expression (`if( keyCode == KeyEv`...)">
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="1937"
+            column="9"
+            startOffset="68656"
+            endLine="1937"
+            endColumn="66"
+            endOffset="68713"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/org/libsdl/app/SDLActivity.java"
+            line="1921"
+            column="5"
+            startOffset="67694"
+            endLine="1921"
+            endColumn="43"
+            endOffset="67732"
+            message="Previous statement here"/>
+    </incident>
+
+    <incident
+        id="OldTargetApi"
+        severity="warning"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details.">
+        <fix-replace
+            description="Update targetSdkVersion to 36"
+            oldString="33"
+            replacement="36"/>
+        <location
+            file="${:*projectDir}/build.gradle"
+            line="27"
+            column="9"
+            startOffset="452"
+            endLine="27"
+            endColumn="21"
+            endOffset="464"/>
+    </incident>
+
+    <incident
+        id="PropertyEscape"
+        severity="error"
+        message="Windows file separators (`\`) and drive letter separators (&apos;:&apos;) must be escaped (`\\`) in property files; use G\\:/AndroidStudio">
+        <fix-replace
+            description="Escape"
+            oldString=":"
+            replacement="\:"/>
+        <location
+            file="${:*projectDir}/local.properties"
+            line="1"
+            column="10"
+            startOffset="9"
+            endLine="1"
+            endColumn="11"
+            endOffset="10"/>
+    </incident>
+
+    <incident
+        id="AndroidGradlePluginVersion"
+        severity="warning"
+        message="A newer version of com.android.tools.build:gradle than 8.1.1 is available: 8.13.2. (There is also a newer version of 8.1.𝑥 available, if upgrading to 8.13.2 is difficult: 8.1.4)">
+        <fix-alternatives>
+            <fix-replace
+                description="Change to 8.13.2"
+                family="Update versions"
+                oldString="8.1.1"
+                replacement="8.13.2"/>
+            <fix-replace
+                description="Change to 8.1.4"
+                family="Update versions"
+                robot="true"
+                independent="true"
+                oldString="8.1.1"
+                replacement="8.1.4"/>
+        </fix-alternatives>
+        <location
+            file="${:*projectDir}/build.gradle"
+            line="7"
+            column="9"
+            startOffset="106"
+            endLine="7"
+            endColumn="57"
+            endOffset="154"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.appcompat:appcompat than 1.6.1 is available: 1.7.1">
+        <fix-replace
+            description="Change to 1.7.1"
+            family="Update versions"
+            oldString="1.6.1"
+            replacement="1.7.1"/>
+        <location
+            file="${:*projectDir}/build.gradle"
+            line="55"
+            column="20"
+            startOffset="1042"
+            endLine="55"
+            endColumn="56"
+            endOffset="1078"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of com.google.android.material:material than 1.9.0 is available: 1.13.0">
+        <fix-replace
+            description="Change to 1.13.0"
+            family="Update versions"
+            oldString="1.9.0"
+            replacement="1.13.0"/>
+        <location
+            file="${:*projectDir}/build.gradle"
+            line="56"
+            column="20"
+            startOffset="1098"
+            endLine="56"
+            endColumn="64"
+            endOffset="1142"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `#FF1A1A1A` with a theme that also paints a background (inferred theme is `@android:style/Theme.Holo`)">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_directory_choice.xml"
+            line="6"
+            column="3"
+            startOffset="248"
+            endLine="6"
+            endColumn="33"
+            endOffset="278"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `#FF252525` with a theme that also paints a background (inferred theme is `@android:style/Theme.Holo`)">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/activity_launcher.xml"
+            line="6"
+            column="2"
+            startOffset="244"
+            endLine="6"
+            endColumn="32"
+            endOffset="274"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `#FF272727` with a theme that also paints a background (inferred theme is `@android:style/Theme.Holo`)">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/layout/directory.xml"
+            line="6"
+            column="2"
+            startOffset="227"
+            endLine="6"
+            endColumn="32"
+            endOffset="257"/>
+    </incident>
+
+    <incident
+        id="IconLocation"
+        severity="warning"
+        message="Found bitmap drawable `res/drawable/folder.png` in densityless folder">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/drawable/folder.png"/>
+    </incident>
+
+    <incident
+        id="IconLocation"
+        severity="warning"
+        message="Found bitmap drawable `res/drawable/ic_launcher.png` in densityless folder">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/drawable/ic_launcher.png"/>
+    </incident>
+
+    <incident
+        id="IconColors"
+        severity="warning"
+        message="Notification icons must be entirely white">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/drawable/ic_launcher.png"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/UpdateService.java"
+            line="42"
+            column="41"
+            startOffset="955"
+            endLine="42"
+            endColumn="63"
+            endOffset="977"
+            message="Icon used in notification here"/>
+    </incident>
+
+    <incident
+        id="IconColors"
+        severity="warning"
+        message="Notification icons must be entirely white">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/drawable-hdpi/ic_launcher.png"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/UpdateService.java"
+            line="42"
+            column="41"
+            startOffset="955"
+            endLine="42"
+            endColumn="63"
+            endOffset="977"
+            message="Icon used in notification here"/>
+    </incident>
+
+    <incident
+        id="IconColors"
+        severity="warning"
+        message="Notification icons must be entirely white">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/drawable-xhdpi/ic_launcher.png"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/UpdateService.java"
+            line="42"
+            column="41"
+            startOffset="955"
+            endLine="42"
+            endColumn="63"
+            endOffset="977"
+            message="Icon used in notification here"/>
+    </incident>
+
+    <incident
+        id="IconColors"
+        severity="warning"
+        message="Notification icons must be entirely white">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/drawable-xxhdpi/ic_launcher.png"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/UpdateService.java"
+            line="42"
+            column="41"
+            startOffset="955"
+            endLine="42"
+            endColumn="63"
+            endOffset="977"
+            message="Icon used in notification here"/>
+    </incident>
+
+    <incident
+        id="IconColors"
+        severity="warning"
+        message="Notification icons must be entirely white">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/drawable-xxxhdpi/ic_launcher.png"/>
+        <location
+            file="${:*debug*sourceProvider*0*javaDir*0}/me/nillerusr/UpdateService.java"
+            line="42"
+            column="41"
+            startOffset="955"
+            endLine="42"
+            endColumn="63"
+            endOffset="977"
+            message="Icon used in notification here"/>
+    </incident>
+
+    <incident
+        id="IconMissingDensityFolder"
+        severity="warning"
+        message="Missing density variation folders in `res`: drawable-mdpi">
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}"/>
+    </incident>
+
+    <incident
+        id="MissingTranslation"
+        severity="error"
+        message="&quot;last_commit&quot; is not translated in &quot;ru&quot; (Russian) or &quot;zh&quot; (Chinese)">
+        <fix-attribute
+            description="Mark non-translatable"
+            attribute="translatable"
+            value="false"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/values/build_info.xml"
+            line="3"
+            column="9"
+            startOffset="61"
+            endLine="3"
+            endColumn="27"
+            endOffset="79"/>
+    </incident>
+
+    <incident
+        id="MissingTranslation"
+        severity="error"
+        message="&quot;deploy_branch&quot; is not translated in &quot;ru&quot; (Russian) or &quot;zh&quot; (Chinese)">
+        <fix-attribute
+            description="Mark non-translatable"
+            attribute="translatable"
+            value="false"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/values/build_info.xml"
+            line="4"
+            column="9"
+            startOffset="99"
+            endLine="4"
+            endColumn="29"
+            endOffset="119"/>
+    </incident>
+
+    <incident
+        id="MissingTranslation"
+        severity="error"
+        message="&quot;srceng_app_name&quot; is not translated in &quot;ru&quot; (Russian)">
+        <fix-attribute
+            description="Mark non-translatable"
+            attribute="translatable"
+            value="false"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="3"
+            column="13"
+            startOffset="65"
+            endLine="3"
+            endColumn="35"
+            endOffset="87"/>
+    </incident>
+
+    <incident
+        id="MissingTranslation"
+        severity="error"
+        message="&quot;srceng_launcher_set&quot; is not translated in &quot;zh&quot; (Chinese)">
+        <fix-attribute
+            description="Mark non-translatable"
+            attribute="translatable"
+            value="false"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="8"
+            column="13"
+            startOffset="670"
+            endLine="8"
+            endColumn="39"
+            endOffset="696"/>
+    </incident>
+
+    <incident
+        id="MissingTranslation"
+        severity="error"
+        message="&quot;srceng_launcher_error_find_gameinfo&quot; is not translated in &quot;zh&quot; (Chinese)">
+        <fix-attribute
+            description="Mark non-translatable"
+            attribute="translatable"
+            value="false"/>
+        <location
+            file="${:*debug*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="15"
+            column="13"
+            startOffset="1205"
+            endLine="15"
+            endColumn="55"
+            endOffset="1247"/>
+    </incident>
+
+</incidents>
