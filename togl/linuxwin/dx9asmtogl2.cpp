@@ -3199,7 +3199,10 @@ int D3DToGL::TranslateShader( uint32* code, CUtlBuffer *pBufDisassembledCode, bo
 	m_dwMinorVersion = D3DSHADER_VERSION_MINOR( dwToken );
 
 	// If pixel shader
-	const char *glslExtText = "#extension GL_ARB_shader_texture_lod : require\n";//m_bUseBindlessTexturing ? "#extension GL_NV_bindless_texture : require\n" : "";
+	// Ordinary SM2 shaders do not require explicit texture LOD. Enable the
+	// extension where available; shaders actually using unsupported LOD
+	// operations still receive a real compiler error on legacy GL drivers.
+	const char *glslExtText = "#extension GL_ARB_shader_texture_lod : enable\n";
 	// 7ls
 	const char *glslVersionText = m_bUseBindlessTexturing ? "330 compatibility" : "120";
 

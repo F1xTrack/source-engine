@@ -7,6 +7,11 @@
 //===========================================================================//
 
 #include "server_pch.h"
+#if defined(POSIX)
+#include <fcntl.h>
+#include <unistd.h>
+#include <stdlib.h>
+#endif
 #include "decal.h"
 #include "host_cmd.h"
 #include "cmodel_engine.h"
@@ -2391,6 +2396,22 @@ This is called at the start of each level
 bool CGameServer::SpawnServer( const char *szMapName, const char *szMapFile, const char *startspot )
 {
 	int		i;
+
+#if defined(POSIX)
+	// The Station keeps only the active level's assets in its local cache.
+	if ( const char *control = getenv( "STATION_ASSET_CONTROL" ) )
+	{
+		int fd = open( control, O_WRONLY );
+		int length = strlen( szMapName );
+		int copied = fd < 0 ? -1 : write( fd, szMapName, length );
+		if ( fd >= 0 ) close( fd );
+		if ( copied != length )
+		{
+			Warning( "Station could not prepare local assets for %s\n", szMapName );
+			return false;
+		}
+	}
+#endif
 
 	Assert( serverGameClients );
 

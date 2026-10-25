@@ -830,7 +830,9 @@ void CScheme::ReloadFontGlyphs()
 					fontYResMax = fontYResMin;
 				}
 				// check the range
-				if (m_nScreenTall < fontYResMin || m_nScreenTall > fontYResMax)
+				// -small modes still need the lowest desktop font variant.
+				const int fontScreenTall = MAX( m_nScreenTall, 480 );
+				if (fontScreenTall < fontYResMin || fontScreenTall > fontYResMax)
 					continue;
 			}
 

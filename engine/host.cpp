@@ -2648,8 +2648,48 @@ void _Host_RunFrame_Input( float accumulated_extra_samples, bool bFinalTick )
 
 	g_HostTimes.StartFrameSegment( FRAME_SEGMENT_CMD_EXECUTE );
 
+	// Local-only benchmark controls; commands are atomically placed through ADB.
+	// Keep the same loaded map/camera for renderer and shadow A/B measurements.
+#if defined( POSIX )
+	static double stationNextPoll = 0;
+	bool stationPoll = getenv( "STATION_ASSET_CONTROL" ) && Plat_FloatTime() >= stationNextPoll;
+	if ( stationPoll )
+	{
+		stationNextPoll = Plat_FloatTime() + 1.0;
+		FILE *commands = fopen( "/tmp/portal-command.txt", "rb" );
+		if ( commands )
+		{
+			char text[4096];
+			size_t len = fread( text, 1, sizeof(text) - 2, commands );
+			fclose( commands );
+			remove( "/tmp/portal-command.txt" );
+			text[len++] = '\n'; text[len] = 0;
+			Cbuf_AddText( text );
+		}
+	}
+#endif
+
 	// process console commands
 	Cbuf_Execute ();
+
+#if defined( POSIX )
+	if ( stationPoll )
+	{
+		FILE *settings = fopen( "/tmp/portal-settings.json.new", "wb" );
+		if ( settings )
+		{
+			const char *names[] = { "r_shadows", "r_shadowrendertotexture", "r_flashlightdepthtexture", "r_shadows_gamecontrol", "mat_queue_mode", "mat_forceaniso", "mat_filtertextures", "mat_filterlightmaps" };
+			fprintf( settings, "{" );
+			for ( int i = 0; i < ARRAYSIZE(names); ++i )
+			{
+				ConVarRef value( names[i] );
+				fprintf( settings, "%s\"%s\":%d", i ? "," : "", names[i], value.IsValid() ? value.GetInt() : -999 );
+			}
+			fprintf( settings, "}\n" );
+			if ( !fclose( settings ) ) rename( "/tmp/portal-settings.json.new", "/tmp/portal-settings.json" );
+		}
+	}
+#endif
 
 	g_HostTimes.EndFrameSegment( FRAME_SEGMENT_CMD_EXECUTE );
 

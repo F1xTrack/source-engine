@@ -1474,7 +1474,7 @@ void RichText::LayoutVerticalScrollBarSlider()
 	_vertScrollBar->SetSize( _vertScrollBar->GetWide(), tall );
 	
 	// calculate how many lines we can fully display
-	int displayLines = tall / (GetLineHeight() + _drawOffsetY);
+	int displayLines = tall / MAX( 1, GetLineHeight() + _drawOffsetY );
 	int numLines = m_LineBreaks.Count();
 	
 	if (numLines <= displayLines)

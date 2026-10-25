@@ -769,6 +769,7 @@ bool CGLMProgram::CheckValidity( EGLMProgramLang lang )
 			
 			if (!glslDesc->m_valid)
 			{
+				Warning( "GLSL compile error (%s): %s\n", m_shaderName, logString ? logString : "no compiler log" );
 				GLMPRINTF(("-D- ----- GLSL compile failed: \n %s \n",logString ));
 #if !GLM_FREE_SHADER_TEXT
 				char *temp = strdup(m_text);
@@ -960,6 +961,10 @@ bool CGLMShaderPair::ValidateProgramPair()
 
 			GLcharARB *logString = (GLcharARB *)malloc( length * sizeof(GLcharARB) );
 			gGL->glGetInfoLogARB( m_program, length, &laux, logString );
+			Warning( "GLSL link error (%s / %s): %.*s\n",
+				m_vertexProg ? m_vertexProg->m_shaderName : "no vertex shader",
+				m_fragmentProg ? m_fragmentProg->m_shaderName : "no fragment shader",
+				laux, logString ? logString : "" );
 
 			GLMPRINTF( ("-D- ----- GLSL link failed: \n %s ", logString) );
 #if !GLM_FREE_SHADER_TEXT

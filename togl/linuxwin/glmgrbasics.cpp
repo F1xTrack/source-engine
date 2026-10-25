@@ -3158,6 +3158,12 @@ public:
 	{
 		Deinit();
 
+		// GPU profiling is optional on older software GL implementations.
+		// Leave rendering/occlusion queries enabled, but never issue missing
+		// timestamp operations (GL 3.3 / ARB_timer_query).
+		if ( !gGL->glQueryCounter || !gGL->glGetQueryObjectui64v )
+			return;
+
 		memset( m_FreeQueryPool, 0, sizeof( m_FreeQueryPool ) ) ;
 		memset( m_QueryZoneStack, 0, sizeof( m_QueryZoneStack ) );
 		memset( m_OutstandingQueryZones, 0, sizeof( m_OutstandingQueryZones ) );

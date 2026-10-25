@@ -676,7 +676,13 @@ InitReturnVal_t CSDLMgr::Init()
 	//  GL entry points, but the game hasn't made a window yet. So it's time
 	//  to make a window! We make a 640x480 one here, and later, when asked
 	//  to really actually make a window, we just resize the one we built here.
-	if ( !CreateHiddenGameWindow( "", 1280, 720 ) )
+	int initialWidth = 1280, initialHeight = 720;
+	if ( getenv( "STATION_ASSET_CONTROL" ) )
+	{
+		initialWidth = CommandLine()->ParmValue( "-w", 640 );
+		initialHeight = CommandLine()->ParmValue( "-h", 480 );
+	}
+	if ( !CreateHiddenGameWindow( "", initialWidth, initialHeight ) )
 		Error( "CreateGameWindow failed" );
 
 	SDL_HideWindow( m_Window );
@@ -1488,6 +1494,13 @@ void CSDLMgr::SetWindowFullScreen( bool bFullScreen, int nWidth, int nHeight )
 	}
 
 	SDL_SetWindowDisplayMode( m_Window, &mode );
+	// Setting a display mode alone does not resize an SDL window on Xvfb.
+	// Keep the actual drawable consistent with the requested backbuffer.
+	if ( !bFullScreen && getenv( "STATION_ASSET_CONTROL" ) )
+	{
+		SizeWindow( nWidth, nHeight );
+		SDL_SetWindowPosition( m_Window, 0, 0 );
+	}
 
 	if ( ( m_bFullScreen != bFullScreen ) ||
 		 ( bFullScreen && ( sdl_displayindex_fullscreen.GetInt() != displayIndex ) ) )
